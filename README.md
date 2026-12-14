@@ -47,6 +47,11 @@ Atenție: atașarea pozelor poate necesita un plan plătit la unele servicii. Tr
 
 ## 3. Fotografii
 
+`assets/foto/pc20mr.webp` (decupată) și `assets/foto/pc20mr-lucru.jpg` sunt fotografii de prezentare Komatsu, marcate pe site cu „foto: Komatsu”. Drepturile asupra lor sunt ale Komatsu: cereți acordul dealerului sau înlocuiți-le cu poze proprii cu utilajul vostru (aceeași denumire de fișier, fundal simplu, din lateral).
+
+Pentru basculantă: puneți o poză din lateral în `assets/foto/` și înlocuiți blocul `<div class="mimg empty" …>` din secțiunea Utilaje.
+
+
 În secțiunile „Lucrări” și „Cine suntem” sunt locuri marcate pentru fotografii. Puneți doar poze făcute de voi. Salvați-le în `assets/lucrari/` (JPG, max. ~1600 px lățime) și înlocuiți fiecare bloc `<div class="ph …">…</div>` cu:
 
 ```html

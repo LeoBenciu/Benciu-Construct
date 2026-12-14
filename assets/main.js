@@ -50,19 +50,9 @@ if (menu) {
   });
 }
 
-/* ---------- copies of the machines for the equipment cards ---------- */
-const copyInto = (from, to) => {
-  const src = $(from + ' > :first-child'), dst = $(to);
-  if (src && dst) { const c = src.cloneNode(true); c.removeAttribute('id'); dst.appendChild(c); }
-};
-copyInto('#slotExc', '#eqExc');
-copyInto('#slotTrk', '#eqTrk');
-
 /* ---------- scroll scenes ---------- */
 const nav = $('#nav'), dock = $('.dock');
-const hero = $('#hero'), stage = $('.stage', hero), word = $('#word'), motto = $('#motto');
-const exc = $('#slotExc'), trk = $('#slotTrk');
-const wheels = trk ? $$('.wheel', trk) : [];
+const hero = $('#hero'), stage = $('.stage', hero), word = $('#word'), exc = $('#exc'), intro = $('#intro'), chip = $('#chip48');
 const proc = $('#cum-lucram'), roll = $('#roll'), stepEls = $$('#steps li'), dots = $$('.dots i');
 let lastStep = -1;
 
@@ -77,21 +67,14 @@ const render = () => {
   nav.classList.toggle('solid', y > 30);
   if (dock) dock.classList.toggle('show', y > innerHeight * 0.8);
 
-  if (hero && !reduce) {
-    const p = progress(hero), mob = innerWidth <= 860, W = stage.clientWidth;
-    const top = lerp(mob ? 68 : 70, mob ? 54 : 46, easeInOut(clamp(p / 0.9)));
-    stage.style.setProperty('--top', top + '%');
-    word.style.transform = `translateY(${-p * 26}vh) scale(${1 - p * 0.18})`;
-    word.style.opacity = 1 - clamp((p - 0.2) * 1.8);
-    if (motto) motto.style.opacity = 1 - clamp(p * 3);
-    exc.style.transform = `translateX(${-p * W * 0.06}px) scale(${1 + p * 0.06})`;
-    // basculanta intră din dreapta și oprește lângă excavator
-    const d = easeOut(clamp((p - 0.08) / 0.6));
-    const x = -d * W * (mob ? 0.62 : 0.46);
-    trk.style.transform = `translateX(${x}px)`;
-    const s = trk.clientWidth / 800, rad = 34 * s;
-    const deg = (x / rad) * 180 / Math.PI;
-    wheels.forEach((g, i) => g.setAttribute('transform', `rotate(${deg.toFixed(1)} ${i ? 690 : 150} 296)`));
+  if (hero && !reduce && innerWidth > 960) {
+    const p = progress(hero), e = easeInOut(p);
+    stage.style.setProperty('--warm', (e * 0.85).toFixed(3));
+    word.style.transform = `translateY(${-e * 22}vh) scale(${1 - e * 0.12})`;
+    word.style.opacity = (1 - clamp((p - 0.15) * 1.6)).toFixed(3);
+    exc.style.transform = `translateX(-50%) translateY(${-e * 8}vh) scale(${1 + e * 0.22})`;
+    intro.style.transform = `translateY(${-e * 4}vh)`;
+    chip.style.transform = `translateY(${-e * 10}vh)`;
   }
 
   if (proc && innerWidth > 860) {
