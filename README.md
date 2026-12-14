@@ -24,7 +24,7 @@ Toate locurile de completat sunt între paranteze drepte. Folosiți „Find and 
 | `[TELEFON]` | numărul, ex. `0722 123 456` (în `href="tel:…"` puneți `+40722123456`) |
 | `[WHATSAPP]` | numărul în format internațional, doar cifre: `40722123456` |
 | `[EMAIL]` | adresa de email |
-| `[SRL/PFA]`, `[CUI]`, `[NR. REG. COM.]`, `[ADRESĂ]` | datele firmei |
+| `[SRL/PFA]`, `[CUI]` (în subsol: `[cod]` după „Cod unic de înregistrare”), `[NR. REG. COM.]`, `[ADRESĂ]` | datele firmei |
 | `[LUNA]` | luna de la care sunteți disponibili pentru constructori |
 | `[MODEL]`, `[CAPACITATE]`, `[spate / trilaterală]`, `[simplă / dublă]` | basculanta |
 | `[ADÂNCIME]`, `[LĂȚIMI CUPE]` | date din fișa Komatsu PC20MR a utilajului vostru |

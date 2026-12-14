@@ -1,0 +1,32 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Stage then Index",
+  "theme": "brand",
+  "axes": "light/display-heavy/chromatic-yellow",
+  "hero": "Stage",
+  "nav": "three-part bar",
+  "footer": "mast",
+  "imagery": "the owner-supplied Komatsu PC20MR cutout and action photo, natural",
+  "photos": [],
+  "entry": "index.html",
+  "fingerprint": "wordmark-over-excavator, rows, split-photo-spec, figures-band, steps, split-panel, faq-rows, form",
+  "sections": [
+   "hero",
+   "rows",
+   "split",
+   "figures",
+   "steps",
+   "split",
+   "rows",
+   "form",
+   "footer"
+  ],
+  "signature": "the PC20MR coming forward out of the BENCIU wordmark as the page warms to Komatsu yellow",
+  "waived": [],
+  "prompt": "family earthworks and demolition company landing page; drive calls, WhatsApp and quote requests",
+  "date": "2026-12-14"
+ }
+]
