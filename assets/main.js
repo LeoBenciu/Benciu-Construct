@@ -44,6 +44,31 @@ const render = () => {
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(render); } }, { passive: true });
 render();
 
+/* ---------- night motion: sections focus in, a light line fills down the page ---------- */
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const parts = $$('.sec .head, .rows li, .equip .photo, .equip .container > div, .facts h2, .figs > div, .steps li, .pro .container > div, .faq-sec h2, .faq details, .contact .container > div, .form');
+if (!still && 'IntersectionObserver' in window) {
+  for (const el of parts) {
+    const sib = [...el.parentElement.children].filter((c) => parts.includes(c));
+    el.style.setProperty('--i', Math.min(sib.indexOf(el), 5));
+    el.classList.add('reveal');
+  }
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  for (const el of parts) io.observe(el);
+} else {
+  for (const el of parts) el.classList.add('in');
+}
+const line = $('.line');
+const fill = () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  if (line) line.style.setProperty('--p', max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0);
+};
+addEventListener('scroll', () => requestAnimationFrame(fill), { passive: true });
+addEventListener('resize', fill);
+fill();
+
 /* ---------- form ---------- */
 const form = $('#quote'), status = $('#status'), fileNames = $('#fileNames');
 if (form) {

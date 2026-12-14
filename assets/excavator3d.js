@@ -1,6 +1,7 @@
 /*
  * The hero's mini excavator, PC20MR-class, built in three.js.
  * It swings toward the pointer and reaches its bucket out to the ground there; a click digs.
+ * Night: moonlight from above, two work lamps that switch on when the page opens, visible beams and dust drifting through them.
  * Units are metres, the machine faces +X, its left side (the cab) is -Z.
  */
 import * as THREE from 'three';
@@ -22,9 +23,9 @@ try {
 if (renderer) build();
 
 function build() {
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
   renderer.toneMapping = THREE.NeutralToneMapping;
-  renderer.toneMappingExposure = 0.95;
+  renderer.toneMappingExposure = 1.1;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.domElement.setAttribute('aria-hidden', 'true');
@@ -33,16 +34,16 @@ function build() {
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.6;
+  scene.environmentIntensity = 0.16;
 
-  const camera = new THREE.PerspectiveCamera(22, 5 / 4, 0.1, 60);
-  const LOOK = new THREE.Vector3(0.75, 0.95, 0.2);
+  const camera = new THREE.PerspectiveCamera(24.5, 5 / 4, 0.1, 60);
+  const LOOK = new THREE.Vector3(1.2, 0.85, 0.2);
   camera.position.set(4.6, 3.4, -8.6);
   camera.lookAt(LOOK);
 
   /* ---------- light ---------- */
-  scene.add(new THREE.HemisphereLight(0xfffdf2, 0xb89a3a, 0.35));
-  const sun = new THREE.DirectionalLight(0xfff6e0, 2.6);
+  scene.add(new THREE.HemisphereLight(0x8ea4cc, 0x17120a, 0.32));
+  const sun = new THREE.DirectionalLight(0xa9bde0, 0.75);
   sun.position.set(1.5, 7, -5);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
@@ -52,7 +53,7 @@ function build() {
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
   sun.shadow.radius = 4;
   scene.add(sun);
-  const rim = new THREE.DirectionalLight(0xffffff, 0.8);
+  const rim = new THREE.DirectionalLight(0xc2d2f0, 1.1);
   rim.position.set(-5, 3, 4);
   scene.add(rim);
 
@@ -64,7 +65,7 @@ function build() {
   const chrome = new THREE.MeshStandardMaterial({ color: '#f2f2f2', roughness: 0.08, metalness: 1 });
   const glass = new THREE.MeshPhysicalMaterial({ color: '#1c2b35', roughness: 0.03, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.02, transparent: true, opacity: 0.62, depthWrite: false });
   const hoseM = new THREE.MeshStandardMaterial({ color: '#101012', roughness: 0.65 });
-  const lamp = new THREE.MeshStandardMaterial({ color: '#fffbe6', emissive: '#fff3c0', emissiveIntensity: 0.25, roughness: 0.1 });
+  const lamp = new THREE.MeshStandardMaterial({ color: '#fffbe6', emissive: '#ffe7a0', emissiveIntensity: 0.1, roughness: 0.1 });
 
   const mesh = (geo, mat, parent) => {
     const m = new THREE.Mesh(geo, mat);
@@ -96,10 +97,6 @@ function build() {
   scene.add(machine);
 
   /* ---------- ground: a shadow catcher and a soft contact shade ---------- */
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.26 }));
-  ground.rotation.x = -Math.PI / 2;
-  ground.receiveShadow = true;
-  scene.add(ground);
   const radial = (stops) => {
     const c = document.createElement('canvas'); c.width = c.height = 256;
     const x = c.getContext('2d'), g = x.createRadialGradient(128, 128, 0, 128, 128, 128);
@@ -108,6 +105,11 @@ function build() {
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
     return t;
   };
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(3.3, 64), new THREE.MeshStandardMaterial({ color: '#4a3c2a', roughness: 0.95, metalness: 0, transparent: true, alphaMap: radial([[0, '#fff'], [0.35, '#bbb'], [0.75, '#333'], [1, '#000']]), depthWrite: false }));
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.set(1.4, 0, 0.1);
+  ground.receiveShadow = true;
+  scene.add(ground);
   const contact = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.6), new THREE.MeshBasicMaterial({ map: radial([[0, 'rgba(20,16,0,0.55)'], [0.55, 'rgba(20,16,0,0.22)'], [1, 'rgba(20,16,0,0)']]), transparent: true, depthWrite: false }));
   contact.rotation.x = -Math.PI / 2; contact.position.y = 0.002;
   scene.add(contact);
@@ -291,6 +293,91 @@ function build() {
   };
   const inFront = (obj, x, y) => { const v = new THREE.Vector3(x, y, 0); obj.localToWorld(v); return front.worldToLocal(v); };
 
+  /* ---------- night: work lamps, beams, glow and dust ---------- */
+  const glowTex = radial([[0, 'rgba(255,236,170,1)'], [0.25, 'rgba(255,214,110,0.55)'], [1, 'rgba(255,200,80,0)']]);
+  const beamMat = new THREE.ShaderMaterial({
+    uniforms: { uOn: { value: 0 }, uColor: { value: new THREE.Color('#ffd98a') } },
+    vertexShader: `varying float vT; varying vec3 vN; varying vec3 vV;
+      void main(){ vT = uv.y; vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform float uOn; uniform vec3 uColor; varying float vT; varying vec3 vN; varying vec3 vV;
+      void main(){ float edge = pow(abs(dot(normalize(vN), normalize(vV))), 2.2); float a = pow(vT, 2.0) * edge * 0.42 * uOn; gl_FragColor = vec4(uColor * a, a); }`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+  });
+  const lamps = [];
+  const workLight = (group, aimAt, power, len, spread, shadow) => {
+    const L = new THREE.SpotLight(0xffd88a, 0, 10, spread, 0.6, 1.4);
+    L.position.set(0.05, 0, 0);
+    L.target.position.copy(aimAt);
+    group.add(L, L.target);
+    if (shadow) { L.castShadow = true; L.shadow.mapSize.set(1024, 1024); L.shadow.bias = -0.0006; L.shadow.normalBias = 0.02; }
+    const dir = aimAt.clone().normalize();
+    const g = new THREE.CylinderGeometry(0.035, Math.tan(spread) * len, len, 40, 1, true);
+    g.translate(0, -len / 2, 0); g.rotateZ(Math.PI / 2);
+    const beam = new THREE.Mesh(g, beamMat);
+    beam.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), dir);
+    beam.position.x = 0.05; beam.renderOrder = 2;
+    group.add(beam);
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 }));
+    glow.scale.setScalar(0.42); glow.position.x = 0.06; glow.renderOrder = 3;
+    group.add(glow);
+    lamps.push({ group, L, glow, power, dir, wp: new THREE.Vector3(), wd: new THREE.Vector3() });
+  };
+  workLight(workLamp, new THREE.Vector3(2.2, -1.35, 0.1), 70, 3.0, 0.38, true);
+  workLight(lampG, new THREE.Vector3(2.6, -1.9, 0.6), 55, 3.4, 0.42, false);
+
+  const DUST = 340;
+  const dPos = new Float32Array(DUST * 3), dSeed = new Float32Array(DUST);
+  for (let i = 0; i < DUST; i++) {
+    dPos[i * 3] = -0.4 + Math.random() * 4.4; dPos[i * 3 + 1] = Math.random() * 2.6; dPos[i * 3 + 2] = -2.2 + Math.random() * 3.8;
+    dSeed[i] = Math.random();
+  }
+  const dGeo = new THREE.BufferGeometry();
+  dGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3));
+  dGeo.setAttribute('aSeed', new THREE.BufferAttribute(dSeed, 1));
+  const dustMat = new THREE.ShaderMaterial({
+    uniforms: { uOn: { value: 0 }, uTime: { value: 0 }, uSize: { value: 40 }, uL0: { value: new THREE.Vector3() }, uD0: { value: new THREE.Vector3(1, 0, 0) }, uL1: { value: new THREE.Vector3() }, uD1: { value: new THREE.Vector3(1, 0, 0) } },
+    vertexShader: `uniform float uOn, uTime, uSize; uniform vec3 uL0, uD0, uL1, uD1; attribute float aSeed; varying float vB;
+      float lit(vec3 p, vec3 L, vec3 D){ vec3 v = p - L; float d = max(length(v), 0.001); return smoothstep(0.9, 0.975, dot(v / d, D)) * clamp(1.0 - d / 4.2, 0.0, 1.0); }
+      void main(){
+        vec3 p = position;
+        p.y = mod(p.y + uTime * (0.03 + 0.05 * aSeed), 2.6);
+        p.x += sin(uTime * 0.21 + aSeed * 40.0) * 0.18; p.z += cos(uTime * 0.17 + aSeed * 31.0) * 0.18;
+        vec4 wp = modelMatrix * vec4(p, 1.0);
+        vB = (lit(wp.xyz, uL0, uD0) + lit(wp.xyz, uL1, uD1)) * uOn * (0.55 + 0.45 * sin(uTime * 1.3 + aSeed * 6.283));
+        vec4 mv = viewMatrix * wp;
+        gl_PointSize = uSize * (0.45 + aSeed) / -mv.z;
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: `varying float vB; void main(){ float r = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0.05, r) * vB * 0.9; gl_FragColor = vec4(vec3(1.0, 0.88, 0.62) * a, a); }`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  });
+  const dust = new THREE.Points(dGeo, dustMat);
+  dust.frustumCulled = false; dust.renderOrder = 4;
+  scene.add(dust);
+
+  // the lamps switch on: a short flicker, then steady
+  const t0 = performance.now();
+  const ON = [[0, 0], [0.55, 0], [0.6, 1], [0.68, 0.15], [0.76, 0.9], [0.82, 0.35], [0.95, 1]];
+  const onAt = (s) => { if (reduce) return 1; for (let i = 1; i < ON.length; i++) if (s < ON[i][0]) { const [a, va] = ON[i - 1], [b, vb] = ON[i]; return va + (vb - va) * ((s - a) / (b - a)); } return 1; };
+  const tmpV = new THREE.Vector3();
+  function night(now) {
+    const s = (now - t0) / 1000, on = onAt(s - 0.4);
+    for (const l of lamps) {
+      l.L.intensity = l.power * on;
+      l.glow.material.opacity = on;
+      l.group.localToWorld(l.wp.set(0.05, 0, 0));
+      l.group.localToWorld(tmpV.copy(l.dir).add(new THREE.Vector3(0.05, 0, 0)));
+      l.wd.subVectors(tmpV, l.wp).normalize();
+    }
+    lamp.emissiveIntensity = 0.1 + 5 * on;
+    beamMat.uniforms.uOn.value = on;
+    const u = dustMat.uniforms;
+    u.uOn.value = on; u.uTime.value = reduce ? 0 : s;
+    u.uL0.value.copy(lamps[0].wp); u.uD0.value.copy(lamps[0].wd);
+    u.uL1.value.copy(lamps[1].wp); u.uD1.value.copy(lamps[1].wd);
+    return s < 2;
+  }
+
   /* ---------- pose ---------- */
   const S = {
     yaw: { x: 0, v: 0, t: 0 }, px: { x: 0, v: 0, t: 0 }, py: { x: 0, v: 0, t: 0 }, bk: { x: 0, v: 0, t: 0 }, soil: { x: 0, v: 0, t: 0 },
@@ -342,8 +429,9 @@ function build() {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     const moving = step(dt);
     pose();
+    const warming = night(now);
     renderer.render(scene, camera);
-    raf = moving && visible ? requestAnimationFrame(frame) : 0;
+    raf = (moving || warming || !reduce) && visible ? requestAnimationFrame(frame) : 0;
   };
   const wake = () => { if (!raf && visible) { last = performance.now(); raf = requestAnimationFrame(frame); } };
 
@@ -354,8 +442,9 @@ function build() {
     renderer.setSize(r.width, r.height, false);
     camera.aspect = r.width / r.height;
     camera.updateProjectionMatrix();
+    dustMat.uniforms.uSize.value = 0.035 * renderer.domElement.height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2));
     wake();
-    if (!raf) { pose(); renderer.render(scene, camera); }
+    if (!raf) { pose(); night(performance.now()); renderer.render(scene, camera); }
   };
   new ResizeObserver(resize).observe(stage);
   new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) wake(); }).observe(stage);
