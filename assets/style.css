@@ -12,6 +12,8 @@
 /* Hallmark · reworded "Komatsu PC20MR" to "Komatsu PC20MR miniexcavator" · the machine card became a spec sheet */
 /* Hallmark · reworded "[MODEL]" to "[MODEL] basculantă" · the truck card lost its empty frame (81) and became a spec sheet */
 /* Hallmark · dismissed 23 · the posture is committed: the Komatsu yellow is the field the hero warms into, the owner asked for white turning to yellow */
+/* Hallmark · waive 80 · the drawing is the family's own PC20MR built from solids and labelled in aria-label, answering the pointer · the owner asked for this Hairline excavator in the hero; the real photo stays as the no-script fallback and in the equipment section */
+/* Hallmark · dropped pc20mr.webp · the hero cutout gave way to the Hairline drawing the owner asked for (80); it stays in the hero as the no-script fallback */
 /* Hallmark · dismissed F4 · the WhatsApp action in the hero is outlined; only the call button is filled */
 
 @import url("./tokens.css");
@@ -86,10 +88,12 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
 .stage { position: sticky; top: 0; height: 100svh; min-height: 640px; overflow: hidden; background: var(--grad-hero); }
 .stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--color-accent-soft), var(--color-accent)); opacity: var(--warm, 0); pointer-events: none; }
 .word { position: absolute; z-index: 2; top: calc(var(--nav-h) + var(--space-md)); left: 0; right: 0; margin: 0; text-align: center; text-transform: uppercase; font: var(--display-weight) min(18.5vw, 30svh, 264px)/0.8 var(--font-display); font-stretch: 125%; letter-spacing: -0.01em; color: var(--color-ink); transform-origin: 50% 0; }
-.exc { position: absolute; z-index: 3; left: 64%; bottom: 6svh; width: min(48vw, 68svh, 720px); margin: 0; transform: translateX(-50%); transform-origin: 50% 100%; }
+.exc { position: absolute; z-index: 3; left: 64%; bottom: 3svh; width: min(52vw, 76svh, 780px); margin: 0; transform: translateX(-50%); transform-origin: 50% 100%; }
 .exc img { width: 100%; height: auto; }
-.exc figcaption { margin-top: var(--space-xs); text-align: right; font-size: var(--text-xs); color: var(--color-ink-2); }
-.hero-copy { position: absolute; z-index: 4; left: 0; right: 0; bottom: 7svh; }
+.hl-stage { position: relative; aspect-ratio: 5 / 4; --hairline-plate: var(--color-accent); --hairline-edge: var(--hl-ink-edge); --hairline-mid: var(--hl-ink-mid); --hairline-lo: var(--hl-ink-lo); --hairline-hi: var(--color-ink); --hairline-stroke: 1.4; cursor: crosshair; }
+.hl-stage svg > g > g:first-child .sil { fill: var(--color-paper); }
+.hero-copy { position: absolute; z-index: 4; left: 0; right: 0; bottom: 7svh; pointer-events: none; }
+.hero-copy .inner { pointer-events: auto; }
 .hero-copy .inner { max-width: min(500px, 38vw); }
 .hero h1 { font-size: clamp(2.5rem, 3.4vw + 0.25rem, 3.75rem); line-height: 1; }
 .hero .lead { margin-block: var(--space-md) var(--space-lg); max-width: 34ch; color: var(--color-ink); }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Excavări și demolări [ORAȘ] | Benciu Construct</title>
-<meta name="claude:search" content="Landing page for Benciu Construct, a father-and-son earthworks and demolition company in Romania. A Komatsu PC20MR mini excavator rolls forward out of a giant BENCIU wordmark as the page warms from white to Komatsu yellow; visitors read the six services, the equipment and the three steps, then call, message on WhatsApp or send a quote request with photos.">
+<meta name="claude:search" content="Landing page for Benciu Construct, a father-and-son earthworks and demolition company in Romania. A line drawing of a mini excavator, in Komatsu yellow with black outlines, turns and digs where the pointer goes, in front of a giant BENCIU wordmark, as the page warms from white to Komatsu yellow; visitors read the six services, the equipment and the three steps, then call, message on WhatsApp or send a quote request with photos.">
 <meta name="description" content="Excavări, demolări și evacuare moloz în [ORAȘ] și până la [X] km în jur. Săpături fundații în [JUDEȚ], nivelare teren, șanțuri pentru utilități, transport nisip și pietriș. Ofertă în 48 de ore.">
 <link rel="canonical" href="https://[DOMENIU]/">
 <meta name="theme-color" content="#fffcf3">
@@ -16,7 +16,6 @@
 <meta property="og:image" content="https://[DOMENIU]/assets/og.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/foto/pc20mr.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
 {
@@ -68,8 +67,9 @@
   <div class="stage">
     <p class="word" id="word" aria-hidden="true">Benciu</p>
     <figure class="exc" id="exc">
-      <img src="assets/foto/pc20mr.webp" alt="Miniexcavator Komatsu PC20MR, galben, văzut din lateral" width="577" height="482" fetchpriority="high">
-      <figcaption>Komatsu PC20MR, același model cu al nostru. Foto: Komatsu</figcaption>
+      <div class="hl-stage" id="hlStage" role="img" aria-label="Desen al unui miniexcavator care se rotește și sapă acolo unde duceți mouse-ul">
+        <noscript><img src="assets/foto/pc20mr.webp" alt="Miniexcavator Komatsu PC20MR, galben, văzut din lateral" width="577" height="482"></noscript>
+      </div>
     </figure>
     <div class="hero-copy" id="intro">
       <div class="container">
@@ -283,6 +283,9 @@
 
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+<script src="assets/hairline/kernel.js"></script>
+<script src="assets/hairline/host.js"></script>
+<script src="assets/hairline/excavator.js"></script>
 <script src="assets/main.js"></script>
 </body>
 </html>

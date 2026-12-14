@@ -25,4 +25,7 @@
   --shadow-card: 0 1px 2px oklch(20% 0.01 95 / 0.05);
   --tracking-display: -0.01em;
   --nav-h: 72px;
+  --hl-ink-edge: color-mix(in oklab, var(--color-ink) 78%, var(--color-accent));
+  --hl-ink-mid: color-mix(in oklab, var(--color-ink) 52%, var(--color-accent));
+  --hl-ink-lo: color-mix(in oklab, var(--color-ink) 30%, var(--color-accent));
 }
