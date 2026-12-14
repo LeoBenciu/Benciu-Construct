@@ -1,27 +1,6 @@
 {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const easeOut = (t) => 1 - (1 - t) ** 3;
-const easeInOut = (t) => t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
-
-/* ---------- loader: once per visit ---------- */
-const loader = $('#loader');
-if (loader && !document.documentElement.classList.contains('loaded') && !reduce) {
-  const count = $('#count'), t0 = performance.now(), DUR = 1100;
-  const tick = (now) => {
-    const t = clamp((now - t0) / DUR);
-    count.textContent = Math.round(easeInOut(t) * 100);
-    if (t < 1) requestAnimationFrame(tick);
-    else {
-      loader.classList.add('out');
-      setTimeout(() => loader.remove(), 700);
-      try { sessionStorage.setItem('bc-loaded', '1'); } catch (e) {}
-    }
-  };
-  requestAnimationFrame(tick);
-} else if (loader) loader.remove();
 
 /* ---------- WhatsApp links ---------- */
 const waNum = (document.body.dataset.wa || '').replace(/\D/g, '');
@@ -34,6 +13,12 @@ for (const a of $$('.wa-link')) {
 
 const yr = $('#yr');
 if (yr) yr.textContent = new Date().getFullYear();
+
+/* ---------- the 3D hero did not start: show the photo instead ---------- */
+addEventListener('load', () => setTimeout(() => {
+  const s = $('#excStage');
+  if (s && !s.classList.contains('ready')) s.classList.add('failed');
+}, 2500));
 
 /* ---------- menu ---------- */
 const menu = $('#menu'), links = $('#links');
@@ -48,62 +33,16 @@ if (menu) {
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && links.classList.contains('open')) { set(false); menu.focus(); } });
 }
 
-/* ---------- hero scene: the excavator comes forward, the page warms to yellow ---------- */
+/* ---------- nav and mobile dock follow the scroll ---------- */
 const nav = $('#nav'), dock = $('.dock');
-const hero = $('#hero'), stage = hero && $('.stage', hero), word = $('#word'), exc = $('#exc'), intro = $('#intro');
-const wide = matchMedia('(min-width: 60.001rem)');
-
-const progress = (el) => {
-  const r = el.getBoundingClientRect();
-  const span = el.offsetHeight - innerHeight;
-  return span > 0 ? clamp(-r.top / span) : 0;
-};
-
-const clearHero = () => {
-  if (!hero) return;
-  stage.style.removeProperty('--warm');
-  for (const el of [word, exc, intro]) { el.style.transform = ''; el.style.opacity = ''; }
-};
-
-const render = () => {
-  const y = scrollY;
-  nav.classList.toggle('solid', y > 24);
-  if (dock) dock.classList.toggle('show', y > innerHeight * 0.7);
-
-  if (hero && !reduce && wide.matches) {
-    const p = progress(hero), e = easeInOut(p);
-    stage.style.setProperty('--warm', (e * 0.9).toFixed(3));
-    word.style.transform = `translateY(${(-e * 14).toFixed(2)}svh) scale(${(1 - e * 0.1).toFixed(4)})`;
-    word.style.opacity = (1 - clamp((p - 0.2) * 1.5)).toFixed(3);
-    exc.style.transform = `translateX(${(-50 - e * 22).toFixed(2)}%) translateY(${(-e * 4).toFixed(2)}svh) scale(${(1 + e * 0.24).toFixed(4)})`;
-    intro.style.transform = `translateY(${(-e * 3).toFixed(2)}svh)`;
-  }
-};
 let queued = false;
-const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; render(); }); } };
-addEventListener('scroll', onScroll, { passive: true });
-addEventListener('resize', onScroll);
-wide.addEventListener('change', () => { clearHero(); render(); });
-render();
-
-/* ---------- the one reveal, plus counting figures ---------- */
-const countUp = (el) => {
-  const end = +el.dataset.count, t0 = performance.now();
-  const f = (now) => {
-    const t = clamp((now - t0) / 1000);
-    el.textContent = Math.round(easeOut(t) * end);
-    if (t < 1) requestAnimationFrame(f);
-  };
-  requestAnimationFrame(f);
+const render = () => {
+  queued = false;
+  nav.classList.toggle('solid', scrollY > 24);
+  if (dock) dock.classList.toggle('show', scrollY > innerHeight * 0.7);
 };
-const revealObs = new IntersectionObserver((entries) => {
-  for (const e of entries) if (e.isIntersecting) {
-    e.target.classList.add('in');
-    if (!reduce) for (const c of $$('[data-count]', e.target)) countUp(c);
-    revealObs.unobserve(e.target);
-  }
-}, { rootMargin: '0px 0px -8% 0px' });
-for (const el of $$('[data-reveal]')) revealObs.observe(el);
+addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(render); } }, { passive: true });
+render();
 
 /* ---------- form ---------- */
 const form = $('#quote'), status = $('#status'), fileNames = $('#fileNames');

@@ -40,25 +40,20 @@ Fără configurare, formularul deschide WhatsApp cu cererea scrisă gata (pozele
 Ca să primiți cererile pe email, cu poze, creați un formular la un serviciu precum [Formspree](https://formspree.io) sau [Web3Forms](https://web3forms.com) și puneți adresa primită în `index.html`:
 
 ```html
-<form class="form reveal" id="quote" data-endpoint="https://formspree.io/f/XXXXXXX" novalidate>
+<form class="form" id="quote" data-endpoint="https://formspree.io/f/XXXXXXX" novalidate>
 ```
 
 Atenție: atașarea pozelor poate necesita un plan plătit la unele servicii. Treceți serviciul ales în politica de confidențialitate.
 
 ## 3. Fotografii
 
-`assets/foto/pc20mr.webp` (decupată) și `assets/foto/pc20mr-lucru.jpg` sunt fotografii de prezentare Komatsu, marcate pe site cu „foto: Komatsu”. Drepturile asupra lor sunt ale Komatsu: cereți acordul dealerului sau înlocuiți-le cu poze proprii cu utilajul vostru (aceeași denumire de fișier, fundal simplu, din lateral).
+`assets/foto/pc20mr-lucru.jpg` (secțiunea Utilaje) și `assets/foto/pc20mr.webp` (afișată în hero doar dacă modelul 3D nu poate porni, de exemplu într-un browser fără WebGL) sunt fotografii de prezentare Komatsu, marcate pe site cu „Foto: Komatsu”. Drepturile asupra lor sunt ale Komatsu: cereți acordul dealerului sau înlocuiți-le cu poze proprii, cu același nume de fișier.
 
-Pentru basculantă: puneți o poză din lateral în `assets/foto/` și înlocuiți blocul `<div class="mimg empty" …>` din secțiunea Utilaje.
+Cu o poză proprie în secțiunea Utilaje, schimbați și textul de sub ea („același model cu al nostru. Foto: Komatsu”) și rândul din subsol „Fotografiile Komatsu PC20MR: Komatsu.”
 
+Puneți pe site doar poze făcute de voi, cu lucrările voastre.
 
-În secțiunile „Lucrări” și „Cine suntem” sunt locuri marcate pentru fotografii. Puneți doar poze făcute de voi. Salvați-le în `assets/lucrari/` (JPG, max. ~1600 px lățime) și înlocuiți fiecare bloc `<div class="ph …">…</div>` cu:
-
-```html
-<figure class="reveal"><img src="assets/lucrari/sapatura-fundatie.jpg" alt="Săpătură pentru fundație în [localitate]" loading="lazy"><figcaption>Săpătură fundație, [localitate]</figcaption></figure>
-```
-
-Păstrați clasa `wide` pe figurile care ocupă două coloane.
+Excavatorul din hero este un model 3D desenat în cod (`assets/excavator3d.js`), cu biblioteca three.js (licență MIT, în `assets/vendor/three/`). Culoarea vopselei, a cabinei și a șenilelor se schimbă din primele rânduri ale fișierului, la „materials”.
 
 ## 4. Publicare
 

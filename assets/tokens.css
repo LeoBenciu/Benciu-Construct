@@ -10,14 +10,16 @@
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
   color-scheme: light;
   --color-paper: oklch(98.6% 0.008 97); --color-paper-2: oklch(97% 0.036 99); --color-paper-3: oklch(93.6% 0.1 99);
-  --color-ink: oklch(19% 0.008 95); --color-ink-2: oklch(31% 0.01 95); --color-muted: oklch(45% 0.016 95);
-  --color-rule: oklch(88% 0.012 95); --color-rule-ink: oklch(34% 0.01 95);
-  --color-accent: oklch(88.8% 0.183 97.3); --color-accent-2: oklch(92.4% 0.149 98.8); --color-accent-soft: oklch(96.8% 0.067 99);
-  --color-accent-ink: oklch(19% 0.008 95); --color-focus: oklch(36% 0.08 97);
+  --color-ink: oklch(23% 0.007 88); --color-ink-2: oklch(34% 0.01 88); --color-muted: oklch(46% 0.016 90);
+  --color-rule: oklch(88% 0.012 95); --color-rule-ink: oklch(37% 0.01 88);
+  --color-accent: oklch(89.2% 0.184 98); --color-accent-2: oklch(92.4% 0.149 98.8); --color-accent-soft: oklch(96.8% 0.067 99);
+  --color-accent-ink: oklch(23% 0.007 88); --color-focus: oklch(36% 0.08 97);
   --color-on-ink: oklch(97% 0.012 97); --color-on-ink-muted: oklch(80% 0.012 95);
-  --color-scrim: oklch(19% 0.008 95 / 0.06);
+  --color-scrim: oklch(23% 0.007 88 / 0.06);
   --grad-hero: linear-gradient(180deg, var(--color-paper) 16%, var(--color-accent-soft) 52%, var(--color-accent) 100%);
   --grad-from-yellow: linear-gradient(180deg, var(--color-accent) 0, var(--color-accent-soft) 160px, var(--color-paper) 420px);
+  --grad-to-cream: linear-gradient(180deg, var(--color-paper) 0, var(--color-paper-2) 55%, var(--color-paper-3) 100%);
+  --grad-from-cream: linear-gradient(180deg, var(--color-paper-3) 0, var(--color-paper-2) 160px, var(--color-paper) 420px);
   --grad-to-yellow: linear-gradient(180deg, var(--color-paper) 0, var(--color-accent-soft) 55%, var(--color-accent) 100%);
   --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif; --font-body: "Archivo", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
   --display-weight: 900; --display-stretch: 112%;
@@ -25,7 +27,4 @@
   --shadow-card: 0 1px 2px oklch(20% 0.01 95 / 0.05);
   --tracking-display: -0.01em;
   --nav-h: 72px;
-  --hl-ink-edge: color-mix(in oklab, var(--color-ink) 78%, var(--color-accent));
-  --hl-ink-mid: color-mix(in oklab, var(--color-ink) 52%, var(--color-accent));
-  --hl-ink-lo: color-mix(in oklab, var(--color-ink) 30%, var(--color-accent));
 }
