@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-14T19:08:35.161Z",
+        "reason": "Claude triage: user asked for a motionsites.ai-style motion-led page; band repeats the services listed below it, is aria-hidden, and stops under prefers-reduced-motion"
+      }
+    ]
+  }
+}

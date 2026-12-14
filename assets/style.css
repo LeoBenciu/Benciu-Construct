@@ -69,8 +69,7 @@ p{margin:0 0 1em}
 @keyframes breathe{50%{transform:scale(1.06);opacity:.85}}
 .hero-text{position:relative;z-index:2;width:min(var(--wrap),calc(100% - 40px));margin:0 auto;padding-top:clamp(120px,18vh,180px)}
 .tag{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--mut);padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(0,0,0,.2);margin-bottom:22px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--y);box-shadow:0 0 0 0 rgba(246,185,15,.7);animation:ping 2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 10px rgba(246,185,15,0)}100%{box-shadow:0 0 0 0 rgba(246,185,15,0)}}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--y)}
 h1{max-width:900px}
 h1 .big{display:block;font-size:clamp(44px,6.4vw,100px);font-stretch:72%;font-weight:850;line-height:.92;letter-spacing:-.025em;text-transform:uppercase}
 h1 .ln{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.08em}
@@ -132,7 +131,7 @@ h1 .sub{display:block;font-size:clamp(19px,2vw,24px);font-weight:500;font-stretc
 .art{aspect-ratio:16/9;display:grid;place-items:center;padding:20px 24px 0;background:
   linear-gradient(rgba(244,238,228,.05) 1px,transparent 1px) 0 0/28px 28px,
   linear-gradient(90deg,rgba(244,238,228,.05) 1px,transparent 1px) 0 0/28px 28px,
-  radial-gradient(80% 90% at 50% 100%,#3a2a1b,transparent)}
+  linear-gradient(180deg,transparent 62%,#2e2116 62%)}
 .art svg{width:100%;height:100%}
 .machine-card .body{padding:28px 30px 30px}
 .machine-card h3{font-size:clamp(24px,2.4vw,30px);font-stretch:80%;margin-bottom:12px}
