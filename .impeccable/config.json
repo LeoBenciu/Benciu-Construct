@@ -11,6 +11,12 @@
         ],
         "createdAt": "2026-12-14T19:08:35.161Z",
         "reason": "Claude triage: user asked for a motionsites.ai-style motion-led page; band repeats the services listed below it, is aria-hidden, and stops under prefers-reduced-motion"
+      },
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "createdAt": "2026-12-15T11:31:39.553Z",
+        "reason": "Claude: typeface of the canvas design the user reviewed over several rounds and asked to implement as-is"
       }
     ]
   }
