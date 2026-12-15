@@ -32,15 +32,15 @@ const nav = $('#nav'), dock = $('.dock');
 let queued = false;
 const render = () => {
   queued = false;
-  nav.classList.toggle('solid', scrollY > 24);
+  if (nav) nav.classList.toggle('solid', scrollY > 24);
   if (dock) dock.classList.toggle('show', scrollY > innerHeight * 0.7);
 };
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(render); } }, { passive: true });
 render();
 
-/* ---------- night motion: sections focus in, a light line fills down the page ---------- */
+/* ---------- motion: sections focus in, a light line fills down the page ---------- */
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const parts = $$('.sec .head, .rows li, .equip .photo, .equip .container > div, .facts h2, .figs > div, .steps li, .pro .container > div, .faq-sec h2, .faq details, .contact .container > div, .form');
+const parts = $$('.sec-head, .rev-head, .svc, .review, .equip-col > div, .gauge, .truck, .step, .area-card, .qa, .cta-card, .form-wrap');
 if (!still && 'IntersectionObserver' in window) {
   for (const el of parts) {
     const sib = [...el.parentElement.children].filter((c) => parts.includes(c));

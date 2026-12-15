@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Excavări și demolări Bacău | Benciu Construct</title>
-<meta name="claude:search" content="Landing page for Benciu Construct (Edil Benciu SRL), an earthworks and demolition company in Bacău, Romania. The hero is a photorealistic night photograph of a yellow mini excavator digging a trench under its own work lamps, moonlit, with dust in the beams; the camera pushes in slowly, the lamp glow breathes, dust drifts only inside the light and film grain sits over it. The page is near-black with construction yellow as its only light, sections come into focus as they scroll in and a yellow line fills down the left edge; visitors read the six services, the equipment and the three steps, then call, message on WhatsApp or send a quote request with photos.">
+<meta name="claude:search" content="Landing page for Benciu Construct (Edil Benciu SRL), an earthworks and demolition company in Bacău, Romania, styled as a dark tech interface: near-black blueprint grid, construction yellow as the only accent, monospace HUD labels. The hero is a night photograph of a yellow mini excavator digging under its work lamps with drifting dust, HUD corner brackets, coordinates and a 24h quote countdown panel. Below: six service cards with photos, an equipment section with spec gauges over a photo of the excavator, three step cards with line icons, a coverage card with a radar sweep over a dark map of Bacău, short FAQ cards, and a yellow-lit contact card with phone, WhatsApp and a quote form.">
 <meta name="description" content="Excavări, demolări și evacuare moloz în Bacău și până la [X] km în jur. Săpături fundații în tot județul Bacău, nivelare teren, șanțuri pentru utilități, transport nisip și pietriș. Ofertă în 24 de ore.">
 <link rel="canonical" href="https://[DOMENIU]/">
-<meta name="theme-color" content="#0d0c0a">
+<meta name="theme-color" content="#0a0b0c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ro_RO">
 <meta property="og:title" content="Benciu Construct, excavări și demolări în Bacău">
@@ -15,9 +15,9 @@
 <meta property="og:url" content="https://[DOMENIU]/">
 <meta property="og:image" content="https://[DOMENIU]/assets/og.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/spacegrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/foto/hero-noapte.webp" as="image" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -42,225 +42,242 @@
 <div class="line" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
-  <div class="container">
-    <a class="brand" href="#" aria-label="Benciu Construct, începutul paginii">
-      <span class="mk" aria-hidden="true">B</span><span class="wm" aria-hidden="true">Benciu<span>Construct</span></span>
-    </a>
-    <nav class="links" id="links" aria-label="Meniu principal">
-      <a href="#servicii">Servicii</a>
-      <a href="#utilaje">Utilaje</a>
-      <a href="#cum-lucram">Cum lucrăm</a>
-      <a href="#constructori">Constructori</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="btn btn--line nav-act" href="#contact">Cere ofertă</a>
-    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Deschide meniul"><span></span><span></span></button>
+  <div class="nav-bar">
+    <a class="brand" href="#" aria-label="Benciu Construct, începutul paginii"><span class="mk" aria-hidden="true">B</span>Benciu Construct</a>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Meniu principal">
+        <a href="#servicii">Servicii</a>
+        <a href="#utilaje">Utilaje</a>
+        <a href="#zona">Zonă</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <span class="status-chip"><span class="dot" aria-hidden="true"></span>DISPONIBILI ACUM</span>
+      <a class="btn btn--y mono" href="tel:+40725176707" aria-label="Sunați la 0725 176 707">0725 176 707</a>
+    </div>
   </div>
 </header>
 
 <main id="continut">
 
 <section class="hero" id="hero">
-  <div class="stage">
-    <div class="night" aria-hidden="false">
-      <div class="plate" id="night" data-beams="66.4,25.4,55,64,15;83.3,16.4,70,70,13">
-        <div class="push">
-          <img src="assets/foto/hero-noapte.webp" alt="Miniexcavator galben care sapă un șanț noaptea, cu lămpile de lucru aprinse și praf în lumina lor" width="1280" height="720" fetchpriority="high">
-          <span class="glow g1" aria-hidden="true"></span><span class="glow g2" aria-hidden="true"></span>
-          <span class="haze" aria-hidden="true"></span>
-          <canvas aria-hidden="true"></canvas>
+  <div class="night">
+    <div class="plate" id="night" data-beams="66.4,25.4,55,64,15;83.3,16.4,70,70,13">
+      <div class="push">
+        <img src="assets/foto/hero-noapte.webp" alt="Miniexcavator galben care sapă un șanț noaptea, cu lămpile de lucru aprinse și praf în lumina lor" width="1280" height="720" fetchpriority="high">
+        <span class="glow g1" aria-hidden="true"></span><span class="glow g2" aria-hidden="true"></span>
+        <span class="haze" aria-hidden="true"></span>
+        <canvas aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <div class="scan" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+  </div>
+  <div class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i><p class="coords">46.567° N · 26.914° E<br>BACĂU, RO</p></div>
+  <div class="hero-copy">
+    <div class="wrap">
+      <div class="hero-text">
+        <p class="tag">[ Excavări · Demolări · Transport ]</p>
+        <h1>Excavări, demolări și moloz în&nbsp;Bacău</h1>
+        <div class="ctas">
+          <a class="btn btn--y" href="tel:+40725176707"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Sună acum</a>
+          <a class="btn btn--glass wa-link" href="https://wa.me/40725176707" data-msg="Bună ziua, vă trimit câteva poze pentru o ofertă.">Poze pe WhatsApp →</a>
         </div>
       </div>
-      <div class="shade" aria-hidden="true"></div>
-      <div class="grain" aria-hidden="true"></div>
-    </div>
-    <div class="hero-copy" id="intro">
-      <div class="container">
-        <div class="inner">
-          <h1>Excavări, demolări și moloz în&nbsp;Bacău</h1>
-          <p class="lead">Trimiteți câteva poze și primiți oferta în 24&nbsp;de&nbsp;ore.</p>
-          <div class="ctas">
-            <a class="btn" href="tel:+40725176707"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Sună: 0725 176 707</a>
-            <a class="btn btn--line wa-link" href="https://wa.me/40725176707" data-msg="Bună ziua, vă trimit câteva poze pentru o ofertă."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Poze pe WhatsApp</a>
-          </div>
-        </div>
+      <div class="eta">
+        <div class="eta-top"><span>TIMP PÂNĂ LA OFERTĂ</span><b>● LIVE</b></div>
+        <p class="eta-num">24h</p>
+        <div class="eta-bar" aria-hidden="true"><span></span></div>
+        <p>după câteva poze</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec services" id="servicii">
-  <div class="container">
-    <div class="head">
-      <h2>Șase lucrări, de la săpat la transport</h2>
-      <p class="lead">Excavări și demolări în Bacău, săpături fundații în tot județul Bacău.</p>
+<section class="sec" id="servicii">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="tag">// 01 — Servicii</p>
+      <h2 class="h2">Servicii</h2>
     </div>
-    <ol class="rows">
-      <li><h3>Săpături fundații și terasamente</h3><p>Fundații de case, garaje, anexe și ziduri de sprijin, la cotele din proiect.</p></li>
-      <li><h3>Demolări case și construcții mici</h3><p>Case vechi, anexe, garaje, magazii și garduri, cu materialul sortat și încărcat.</p></li>
-      <li><h3>Evacuare moloz și debarasare</h3><p>Moloz, pământ în exces și resturi din curte, din casă sau de pe șantier.</p></li>
-      <li><h3>Nivelare și curățare teren</h3><p>Scoatem vegetația și rădăcinile, apoi nivelăm pentru casă, curte sau alei.</p></li>
-      <li><h3>Șanțuri pentru apă, canalizare și utilități</h3><p>Branșamente de apă, canalizare, gaz, cabluri și drenaj, și în curți înguste.</p></li>
-      <li><h3>Transport materiale</h3><p>Nisip, pietriș și balast cu basculanta, direct pe amplasament.</p></li>
+    <ul class="cards">
+      <li class="svc"><div class="svc-img"><img src="assets/foto/servicii/sapaturi.webp" alt="Miniexcavator care sapă fundația unei case" width="800" height="500" loading="lazy"><span class="chip">S-01</span></div><div class="svc-body"><h3>Săpături fundații</h3><p>Case, garaje, anexe, ziduri de sprijin.</p></div></li>
+      <li class="svc"><div class="svc-img"><img src="assets/foto/servicii/demolari.webp" alt="Demolarea unei construcții vechi cu miniexcavatorul" width="800" height="500" loading="lazy"><span class="chip">S-02</span></div><div class="svc-body"><h3>Demolări</h3><p>Case vechi, anexe, magazii, garduri.</p></div></li>
+      <li class="svc"><div class="svc-img"><img src="assets/foto/servicii/moloz.webp" alt="Moloz încărcat în basculantă" width="800" height="500" loading="lazy"><span class="chip">S-03</span></div><div class="svc-body"><h3>Evacuare moloz</h3><p>Încărcat și dus, din curte sau șantier.</p></div></li>
+      <li class="svc"><div class="svc-img"><img src="assets/foto/servicii/nivelare.webp" alt="Lama utilajului care nivelează pământul" width="720" height="450" loading="lazy"><span class="chip">S-04</span></div><div class="svc-body"><h3>Nivelare teren</h3><p>Fără vegetație și rădăcini, gata de lucru.</p></div></li>
+      <li class="svc"><div class="svc-img"><img src="assets/foto/servicii/santuri.webp" alt="Șanț îngust pentru țevi și cabluri" width="800" height="500" loading="lazy"><span class="chip">S-05</span></div><div class="svc-body"><h3>Șanțuri utilități</h3><p>Apă, canalizare, gaz, cabluri, drenaj.</p></div></li>
+      <li class="svc"><div class="svc-img"><img src="assets/foto/servicii/transport.webp" alt="Basculantă care descarcă pietriș la adresă" width="800" height="500" loading="lazy"><span class="chip">S-06</span></div><div class="svc-body"><h3>Transport materiale</h3><p>Nisip, pietriș, balast, la adresă.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Recenzii: secțiunea e gata, dar ascunsă până avem recenzii reale.
+     Completați [NOTĂ], [NR], textele și linkul de Google, apoi ștergeți atributul hidden. -->
+<section class="sec" id="recenzii" hidden>
+  <div class="wrap">
+    <div class="rev-head">
+      <div>
+        <p class="tag">// Recenzii</p>
+        <h2 class="h2">Ce spun clienții</h2>
+      </div>
+      <div class="score">
+        <strong>[NOTĂ]</strong>
+        <div><div class="stars" role="img" aria-label="5 stele"><svg viewBox="0 0 24 24"><path id="st" d="M12 2l3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5l-6.4 3.7 1.6-7.1L1.8 9.3 9 8.6z"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg></div><small>[NR] recenzii · Google</small></div>
+      </div>
+    </div>
+    <div class="cards">
+      <figure class="review"><div class="review-top"><div class="stars" role="img" aria-label="5 stele"><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg></div><span>✓ VERIFICAT</span></div><blockquote>[Textul recenziei 1]</blockquote><figcaption><span class="avatar">[I]</span><div><b>[Nume client]</b><small>[Localitate] · [lucrare]</small></div></figcaption></figure>
+      <figure class="review"><div class="review-top"><div class="stars" role="img" aria-label="5 stele"><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg></div><span>✓ VERIFICAT</span></div><blockquote>[Textul recenziei 2]</blockquote><figcaption><span class="avatar">[I]</span><div><b>[Nume client]</b><small>[Localitate] · [lucrare]</small></div></figcaption></figure>
+      <figure class="review"><div class="review-top"><div class="stars" role="img" aria-label="5 stele"><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg><svg viewBox="0 0 24 24"><use href="#st"/></svg></div><span>✓ VERIFICAT</span></div><blockquote>[Textul recenziei 3]</blockquote><figcaption><span class="avatar">[I]</span><div><b>[Nume client]</b><small>[Localitate] · [lucrare]</small></div></figcaption></figure>
+    </div>
+    <a class="more" href="[LINK RECENZII GOOGLE]" rel="noopener">Toate recenziile pe Google →</a>
+  </div>
+</section>
+
+<section class="equip" id="utilaje">
+  <div class="wrap">
+    <div class="equip-col">
+      <div>
+        <p class="tag">// 02 — Utilaje proprii</p>
+        <h2 class="h2">Miniexcavator care încape în curți înguste</h2>
+      </div>
+      <dl class="gauges">
+        <div class="gauge"><dt>Greutate</dt><dd><span class="v">2,3<small>t</small></span><span class="bar"><i style="--w:38%"></i></span><span class="l">încape în curți înguste</span></dd></div>
+        <div class="gauge"><dt>Adâncime săpare</dt><dd><span class="v">2,7<small>m</small></span><span class="bar"><i style="--w:68%"></i></span><span class="l">fundații, șanțuri, bazine</span></dd></div>
+        <div class="gauge"><dt>Șenile cauciuc</dt><dd><span class="v">25<small>cm</small></span><span class="bar"><i style="--w:50%"></i></span><span class="l">blânde cu pavajul</span></dd></div>
+      </dl>
+      <p class="truck"><svg viewBox="0 0 52 32" fill="none" stroke="#f5d000" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 22V8h28v14M30 12h10l8 8v2H30"/><circle cx="12" cy="25" r="4" fill="#0a0b0c"/><circle cx="40" cy="25" r="4" fill="#0a0b0c"/></svg><span><b>+ basculantă proprie, 3,5 t:</b> moloz, pământ, nisip, pietriș</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cum-lucram">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="tag">// 03 — Cum lucrăm</p>
+      <h2 class="h2">Trei pași</h2>
+    </div>
+    <ol class="steps">
+      <li class="step"><div class="step-top"><b>1</b>POZE<i></i></div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 20h12l4-6h16l4 6h12v32H8zM32 44a9 9 0 1 0 0-18 9 9 0 0 0 0 18"/></svg><h3>Trimiteți poze și adresa</h3><p>Pe WhatsApp sau prin formular.</p></li>
+      <li class="step"><div class="step-top"><b>2</b>≤ 24H<i></i></div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58a24 24 0 1 0 0-48 24 24 0 0 0 0 48M32 20v14l9 6"/></svg><h3>Primiți oferta în 24 de ore</h3><p>Dacă e nevoie, vă sunăm.</p></li>
+      <li class="step"><div class="step-top"><b>3</b>EXECUȚIE<i></i></div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 50h52M10 50V38h26v12M36 40h6l6-14M48 26l10 6-4 8M14 38l4-10h12l4 10M18 54a3 3 0 1 0 0 .1M28 54a3 3 0 1 0 0 .1"/></svg><h3>Venim cu utilajele</h3><p>La data stabilită împreună.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="sec equip" id="utilaje">
-  <div class="container">
-    <figure class="photo">
-      <div class="frame" data-slot="utilaje" data-alt="Miniexcavatorul nostru pe o lucrare reală, cu basculanta lângă el">
-        <img src="assets/foto/pc20mr-lucru.jpg" alt="Un miniexcavator încarcă pământ dintr-un șanț într-un camion" width="467" height="428" loading="lazy">
+<section class="sec" id="zona">
+  <div class="wrap">
+    <div class="area-card">
+      <div class="map" aria-hidden="true"></div>
+      <div class="map-fade" aria-hidden="true"></div>
+      <div class="radar" aria-hidden="true">
+        <div class="sweep"></div>
+        <svg viewBox="0 0 320 320">
+          <circle cx="160" cy="160" r="152" fill="none" stroke="#f5d000" stroke-opacity=".6" stroke-dasharray="4 6"/>
+          <circle cx="160" cy="160" r="104" fill="none" stroke="#fff" stroke-opacity=".18"/>
+          <circle cx="160" cy="160" r="56" fill="none" stroke="#fff" stroke-opacity=".18"/>
+          <path d="M160 4v312M4 160h312" stroke="#fff" stroke-opacity=".12"/>
+          <circle cx="160" cy="160" r="12" fill="#f5d000" fill-opacity=".25"/>
+          <circle cx="160" cy="160" r="6" fill="#f5d000"/>
+          <g fill="#fff"><circle cx="96" cy="108" r="4"/><circle cx="226" cy="122" r="4"/><circle cx="118" cy="236" r="4"/><circle cx="238" cy="214" r="4"/><circle cx="182" cy="62" r="4"/></g>
+          <text x="172" y="152" fill="#f5d000" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">BACĂU</text>
+          <text x="214" y="300" fill="#9aa1a8" font-family="JetBrains Mono, monospace" font-size="11">R = [X] km</text>
+        </svg>
       </div>
-      <figcaption>Miniexcavator la lucru, același model cu al nostru.</figcaption>
-    </figure>
-    <div>
-      <h2>Utilaje proprii, conduse de noi</h2>
-      <p class="lead">Lucrăm cu utilajele noastre și facem lucrarea noi, nu o dăm mai departe.</p>
-      <div class="spec">
-        <h3>Miniexcavator</h3>
-        <dl>
-          <div><dt>Greutate</dt><dd>aprox. 2,3 tone, încape în curți înguste</dd></div>
-          <div><dt>Adâncime de săpare</dt><dd>până la aprox. 2,7 m</dd></div>
-          <div><dt>Șenile</dt><dd>de cauciuc, late de 25 cm</dd></div>
+      <div class="area-text">
+        <p class="tag">// 04 — Zonă de acoperire</p>
+        <h2 class="h2">Bacău și tot județul</h2>
+        <ul class="places">
+          <li>● Bacău</li><li>[Localitate 1]</li><li>[Localitate 2]</li><li>[Localitate 3]</li><li>[Localitate 4]</li><li>[Localitate 5]</li>
+        </ul>
+        <p class="area-note">Lucrăm până la [X]&nbsp;km în jurul Bacăului. Localitatea nu e pe listă? Întrebați-ne.</p>
+        <dl class="mini">
+          <div><dt>ofertă din planuri sau poze</dt><dd>24h</dd></div>
+          <div><dt>utilaje proprii</dt><dd>02</dd></div>
+          <div><dt>factură, și pentru constructori</dt><dd>SRL</dd></div>
         </dl>
       </div>
-      <div class="spec">
-        <h3>Basculantă</h3>
-        <dl>
-          <div><dt>Sarcină utilă</dt><dd>3,5 t</dd></div>
-          <div><dt>Basculare</dt><dd>[spate / trilaterală]</dd></div>
-          <div><dt>Ce duce</dt><dd>moloz și pământ; aduce nisip, pietriș, balast</dd></div>
-        </dl>
+      <p class="osm">© <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="intrebari">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="tag">// 05 — Întrebări</p>
+      <h2 class="h2">Întrebări scurte, răspunsuri scurte</h2>
+    </div>
+    <div class="faq-grid">
+      <div class="qa"><h3>Cât costă?</h3><strong>Depinde de teren.</strong><p>Trimiteți poze și adresa, oferta vine în 24 de ore.</p></div>
+      <div class="qa"><h3>Luați și molozul?</h3><strong>Da.</strong><p>Demolare, încărcare și transport, în aceeași lucrare.</p></div>
+      <div class="qa"><h3>Încape în curtea mea?</h3><strong>Aproape sigur.</strong><p>Miniexcavator de 2,3 t. Trimiteți o poză cu intrarea.</p></div>
+      <div class="qa"><h3>Lucrați pentru firme?</h3><strong>Da, cu factură.</strong><p>Subcontractor pentru săpături, demolări și transport. <a class="wa-link" href="https://wa.me/40725176707" data-msg="Bună ziua, sunt constructor și aș vrea o ofertă pentru:">Proiectul pe WhatsApp</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="cta-card">
+      <div class="cta-text">
+        <span class="status-chip"><span class="dot" aria-hidden="true"></span>DISPONIBILI ACUM</span>
+        <h2>Aveți ceva de săpat?</h2>
+        <a class="big-tel" href="tel:+40725176707">0725 176 707</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec facts" aria-labelledby="cifre">
-  <div class="container">
-    <h2 id="cifre">Pe scurt</h2>
-    <dl class="figs">
-      <div><dt>până la ofertă, după poze</dt><dd>24<small>h</small></dd></div>
-      <div><dt>în jurul orașului Bacău</dt><dd>[X]<small>km</small></dd></div>
-      <div><dt>utilaje proprii</dt><dd>2</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="sec steps-sec" id="cum-lucram">
-  <div class="container">
-    <div class="head">
-      <h2>Trei pași până la lucrare</h2>
-      <p class="lead">Întâi pozele, apoi oferta, apoi utilajele.</p>
-    </div>
-    <ol class="steps" id="steps">
-      <li><h3>Trimiteți poze și adresa</h3><p>Pe WhatsApp sau prin formular. Spuneți-ne ce trebuie făcut.</p></li>
-      <li><h3>Primiți oferta în 24 de ore</h3><p>Ne uităm la poze și vă trimitem oferta. Dacă e nevoie, vă sunăm.</p></li>
-      <li><h3>Programăm și facem lucrarea</h3><p>Stabilim data împreună și venim cu utilajele.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="sec pro" id="constructori">
-  <div class="container">
-    <div>
-      <h2>Subcontractor pentru șantierul dumneavoastră</h2>
-      <p class="lead">Săpături, demolări, moloz și transport în Bacău și în tot județul.</p>
-      <ul class="checks">
-        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5l4 4 8-9"/></svg>Ofertă rapidă, pe baza planurilor sau a pozelor</li>
-        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5l4 4 8-9"/></svg>Miniexcavator și basculantă proprii</li>
-        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5l4 4 8-9"/></svg>Factură de la Edil Benciu SRL</li>
-      </ul>
-      <div class="ctas">
-        <a class="btn btn--line wa-link" href="https://wa.me/40725176707" data-msg="Bună ziua, sunt constructor și aș vrea o ofertă pentru:">Proiectul pe WhatsApp</a>
-        <a class="btn btn--line" href="mailto:benciuleonardo@gmail.com?subject=Cerere%20subcontractare">Scrieți pe email</a>
-      </div>
-    </div>
-    <div class="avail">
-      <p>Disponibili</p>
-      <strong>Acum</strong>
-      <p>Scrieți-ne proiectul și stabilim data împreună.</p>
-    </div>
-  </div>
-</section>
-
-<section class="sec faq-sec" id="intrebari">
-  <div class="container">
-    <h2>Ce ne întreabă oamenii</h2>
-    <div class="faq">
-      <details><summary>Cât costă o săpătură sau o demolare?</summary><p>Depinde de teren, de acces și de cât material trebuie dus. De aceea nu avem prețuri fixe pe site: trimiteți-ne poze și adresa și primiți oferta în 24 de ore.</p></details>
-      <details><summary>Luați și molozul după demolare?</summary><p>Da. Demolarea, încărcatul și transportul molozului le facem în aceeași lucrare.</p></details>
-      <details><summary>Încape excavatorul în curtea mea?</summary><p>Miniexcavatorul nostru, de aprox. 2,3 tone, e gândit pentru spații strâmte. Trimiteți-ne o poză cu intrarea în curte și vă spunem sigur.</p></details>
-      <details><summary>Lucrați și ca subcontractor pentru firme?</summary><p>Da, pentru săpături, demolări, evacuare moloz și transport materiale. Detalii <a href="#constructori">pentru constructori</a>.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="sec contact" id="contact">
-  <div class="container">
-    <div>
-      <h2>Aveți ceva de săpat?</h2>
-      <p class="lead">Sunați, scrieți pe WhatsApp sau completați formularul. Răspundem cu oferta în 24 de ore.</p>
-      <ul class="direct">
-        <li><a href="tel:+40725176707"><span>Telefon</span><strong>0725 176 707</strong></a></li>
-        <li><a class="wa-link" href="https://wa.me/40725176707"><span>WhatsApp</span><strong>0725 176 707</strong></a></li>
-        <li><a href="mailto:benciuleonardo@gmail.com"><span>Email</span><strong>benciuleonardo@gmail.com</strong></a></li>
-      </ul>
-      <div class="area">
-        <h3>Lucrăm în Bacău și până la [X]&nbsp;km în jur</h3>
-        <p class="places">Bacău, [Localitate 1], [Localitate 2], [Localitate 3], [Localitate 4], [Localitate 5]</p>
-        <p>Localitatea nu e pe listă? Întrebați-ne, poate ajungem.</p>
+      <div class="cta-actions">
+        <a class="btn btn--y wa-link" href="https://wa.me/40725176707" data-msg="Bună ziua, vă trimit câteva poze pentru o ofertă.">Trimite poze pe WhatsApp</a>
+        <a class="mail" href="mailto:benciuleonardo@gmail.com">benciuleonardo@gmail.com</a>
       </div>
     </div>
 
-    <!-- data-endpoint: adresa unui serviciu de formulare (ex. Formspree, Web3Forms).
-         Lăsată goală, formularul deschide WhatsApp cu mesajul completat. -->
-    <form class="form" id="quote" data-endpoint="" novalidate>
-      <h3>Cerere de ofertă</h3>
-      <div class="row">
-        <label>Nume<input name="nume" autocomplete="name" required></label>
-        <label>Telefon<input name="telefon" type="tel" autocomplete="tel" inputmode="tel" required></label>
+    <div class="form-wrap">
+      <div class="form-intro">
+        <p class="tag">// Cerere de ofertă</p>
+        <h3>Preferați un formular?</h3>
+        <p>Completați câmpurile, atașați poze dacă aveți, și primiți oferta în 24 de ore.</p>
       </div>
-      <div class="row">
-        <label>Localitate<input name="localitate" autocomplete="address-level2" required></label>
-        <label>Tipul lucrării
-          <select name="lucrare" required>
-            <option value="">Alegeți</option>
-            <option>Săpături fundații și terasamente</option>
-            <option>Demolare casă sau construcție mică</option>
-            <option>Evacuare moloz și debarasare</option>
-            <option>Nivelare și curățare teren</option>
-            <option>Șanțuri pentru apă, canalizare, utilități</option>
-            <option>Transport nisip, pietriș, balast</option>
-            <option>Altceva</option>
-          </select>
+      <!-- data-endpoint: adresa unui serviciu de formulare (ex. Formspree, Web3Forms).
+           Lăsată goală, formularul deschide WhatsApp cu mesajul completat. -->
+      <form class="form" id="quote" data-endpoint="" novalidate>
+        <div class="row">
+          <label>Nume<input name="nume" autocomplete="name" required></label>
+          <label>Telefon<input name="telefon" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        </div>
+        <div class="row">
+          <label>Localitate<input name="localitate" autocomplete="address-level2" required></label>
+          <label>Tipul lucrării
+            <select name="lucrare" required>
+              <option value="">Alegeți</option>
+              <option>Săpături fundații și terasamente</option>
+              <option>Demolare casă sau construcție mică</option>
+              <option>Evacuare moloz și debarasare</option>
+              <option>Nivelare și curățare teren</option>
+              <option>Șanțuri pentru apă, canalizare, utilități</option>
+              <option>Transport nisip, pietriș, balast</option>
+              <option>Altceva</option>
+            </select>
+          </label>
+        </div>
+        <label class="file">Poze cu terenul (opțional)
+          <input name="poze" type="file" accept="image/*" multiple>
+          <span class="file-ui"><b>Alegeți poze</b><em id="fileNames">Nicio poză aleasă</em></span>
         </label>
-      </div>
-      <label class="file">Poze cu terenul (opțional)
-        <input name="poze" type="file" accept="image/*" multiple>
-        <span class="file-ui"><b>Alegeți poze</b><em id="fileNames">Nicio poză aleasă</em></span>
-      </label>
-      <label>Mesaj<textarea name="mesaj" rows="4" placeholder="Ce trebuie făcut, dimensiuni aproximative, acces la teren"></textarea></label>
-      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="consent"><input type="checkbox" name="gdpr" required> <span>Sunt de acord ca Benciu Construct să folosească datele din acest formular pentru a-mi răspunde la cererea de ofertă, conform <a href="politica-de-confidentialitate.html">politicii de confidențialitate</a>.</span></label>
-      <button class="btn btn--block" type="submit">Trimite cererea de ofertă</button>
-      <p class="status" id="status" role="status" aria-live="polite"></p>
-    </form>
+        <label>Mesaj<textarea name="mesaj" rows="4" placeholder="Ce trebuie făcut, dimensiuni aproximative, acces la teren"></textarea></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="consent"><input type="checkbox" name="gdpr" required> <span>Sunt de acord ca Benciu Construct să folosească datele din acest formular pentru a-mi răspunde la cererea de ofertă, conform <a href="politica-de-confidentialitate.html">politicii de confidențialitate</a>.</span></label>
+        <button class="btn btn--y" type="submit">Trimite cererea de ofertă</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
   </div>
 </section>
 </main>
 
 <footer class="foot">
-  <div class="container">
-    <div class="cols">
-      <p class="say">Excavări, demolări și evacuare moloz în Bacău și în tot județul.</p>
-      <ul>
-        <li>Edil Benciu SRL</li>
-        <li>Cod unic de înregistrare 24194214</li>
-        <li>Nr. Reg. Com. J2008001313046</li>
-        <li>Sediu: Str. Principală 223, sat Pancești, com. Pancești, jud. Bacău, cod 607415</li>
-      </ul>
+  <div class="wrap">
+    <div class="foot-cols">
+      <p>Edil Benciu SRL · CUI 24194214 · J2008001313046<br>Str. Principală 223, sat Pancești, com. Pancești, jud. Bacău, 607415</p>
       <ul>
         <li><a href="tel:+40725176707">0725 176 707</a></li>
         <li><a href="mailto:benciuleonardo@gmail.com">benciuleonardo@gmail.com</a></li>
@@ -269,7 +286,7 @@
         <li><a href="https://ec.europa.eu/consumers/odr" rel="noopener">SOL, litigii online</a></li>
       </ul>
     </div>
-    <p class="credits" data-credits>Fotografia utilajului de la secțiunea Utilaje: Komatsu. Imaginea de noapte din partea de sus este generată cu AI. © <span id="yr">2026</span> Benciu Construct.</p>
+    <p class="credits">Imaginile utilajelor și ale lucrărilor sunt generate cu AI, cu titlu ilustrativ. Harta: © contributorii OpenStreetMap. © <span id="yr">2026</span> Benciu Construct.</p>
   </div>
 </footer>
 
@@ -279,8 +296,6 @@
   <a class="y" href="#contact">Ofertă</a>
 </div>
 
-<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
-document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
 <script src="assets/night.js" defer></script>
 <script src="assets/main.js"></script>
 </body>
