@@ -3,31 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Excavări și demolări [ORAȘ] | Benciu Construct</title>
-<meta name="claude:search" content="Landing page for Benciu Construct, a father-and-son earthworks and demolition company in Romania. At night, a realistic 3D mini excavator in Komatsu yellow switches on its work lamps, whose beams cut through drifting dust onto dark ground, then turns and digs where the pointer goes, in front of a giant dim BENCIU wordmark lit from below; the page is near-black with Komatsu yellow as its only light, sections come into focus as they scroll in and a yellow line fills down the left edge; visitors read the six services, the equipment and the three steps, then call, message on WhatsApp or send a quote request with photos.">
-<meta name="description" content="Excavări, demolări și evacuare moloz în [ORAȘ] și până la [X] km în jur. Săpături fundații în [JUDEȚ], nivelare teren, șanțuri pentru utilități, transport nisip și pietriș. Ofertă în 48 de ore.">
+<title>Excavări și demolări Bacău | Benciu Construct</title>
+<meta name="claude:search" content="Landing page for Benciu Construct, a father-and-son earthworks and demolition company in Romania. The hero is a photorealistic night photograph of a yellow mini excavator digging a trench under its own work lamps, moonlit, with dust in the beams; the camera pushes in slowly, the lamp glow breathes, dust drifts only inside the light and film grain sits over it. The page is near-black with Komatsu yellow as its only light, sections come into focus as they scroll in and a yellow line fills down the left edge; visitors read the six services, the equipment and the three steps, then call, message on WhatsApp or send a quote request with photos.">
+<meta name="description" content="Excavări, demolări și evacuare moloz în Bacău și până la [X] km în jur. Săpături fundații în tot județul Bacău, nivelare teren, șanțuri pentru utilități, transport nisip și pietriș. Ofertă în 24 de ore.">
 <link rel="canonical" href="https://[DOMENIU]/">
 <meta name="theme-color" content="#0d0c0a">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ro_RO">
-<meta property="og:title" content="Benciu Construct, excavări și demolări în [ORAȘ]">
-<meta property="og:description" content="Săpături, demolări, evacuare moloz și transport materiale. Afacere de familie, tată și fiu. Ofertă în 48 de ore.">
+<meta property="og:title" content="Benciu Construct, excavări și demolări în Bacău">
+<meta property="og:description" content="Săpături, demolări, evacuare moloz și transport materiale. Afacere de familie, tată și fiu. Ofertă în 24 de ore.">
 <meta property="og:url" content="https://[DOMENIU]/">
 <meta property="og:image" content="https://[DOMENIU]/assets/og.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/foto/hero-noapte.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "GeneralContractor",
   "name": "Benciu Construct",
-  "description": "Excavări, demolări, evacuare moloz, nivelare teren, șanțuri pentru utilități și transport materiale în [ORAȘ] și împrejurimi.",
+  "description": "Excavări, demolări, evacuare moloz, nivelare teren, șanțuri pentru utilități și transport materiale în Bacău și împrejurimi.",
   "url": "https://[DOMENIU]/",
   "telephone": "[TELEFON]",
   "email": "[EMAIL]",
-  "address": {"@type": "PostalAddress", "streetAddress": "[ADRESĂ]", "addressLocality": "[ORAȘ]", "addressRegion": "[JUDEȚ]", "addressCountry": "RO"},
-  "areaServed": ["[ORAȘ]", "[LOCALITATE 1]", "[LOCALITATE 2]", "[LOCALITATE 3]", "[JUDEȚ]"],
+  "legalName": "Edil Benciu SRL",
+  "taxID": "24194214",
+  "address": {"@type": "PostalAddress", "streetAddress": "Str. Principală 223", "addressLocality": "Pancești", "postalCode": "607415", "addressRegion": "Bacău", "addressCountry": "RO"},
+  "areaServed": ["Bacău", "[LOCALITATE 1]", "[LOCALITATE 2]", "[LOCALITATE 3]", "Județul Bacău"],
   "knowsAbout": ["excavări", "demolări", "evacuare moloz", "săpături fundații", "nivelare teren", "șanțuri utilități", "transport nisip pietriș balast"]
 }
 </script>
@@ -59,17 +62,23 @@
 
 <section class="hero" id="hero">
   <div class="stage">
-    <p class="word" id="word" aria-hidden="true">Benciu</p>
-    <figure class="exc" id="exc">
-      <div class="exc-stage" id="excStage" role="img" aria-label="Miniexcavator galben, ca un Komatsu PC20MR, care se rotește și sapă acolo unde duceți mouse-ul">
-        <img class="exc-photo" src="assets/foto/pc20mr.webp" alt="" width="577" height="482" loading="lazy">
+    <div class="night" aria-hidden="false">
+      <div class="plate" id="night" data-beams="66.4,25.4,55,64,15;83.3,16.4,70,70,13">
+        <div class="push">
+          <img src="assets/foto/hero-noapte.webp" alt="Miniexcavator galben care sapă un șanț noaptea, cu lămpile de lucru aprinse și praf în lumina lor" width="1280" height="720" fetchpriority="high">
+          <span class="glow g1" aria-hidden="true"></span><span class="glow g2" aria-hidden="true"></span>
+          <span class="haze" aria-hidden="true"></span>
+          <canvas aria-hidden="true"></canvas>
+        </div>
       </div>
-    </figure>
+      <div class="shade" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+    </div>
     <div class="hero-copy" id="intro">
       <div class="container">
         <div class="inner">
-          <h1>Excavări, demolări și moloz în&nbsp;[ORAȘ]</h1>
-          <p class="lead">Afacere de familie, tată și fiu. Oferta vine în 48&nbsp;de&nbsp;ore.</p>
+          <h1>Excavări, demolări și moloz în&nbsp;Bacău</h1>
+          <p class="lead">Afacere de familie, tată și fiu. Oferta vine în 24&nbsp;de&nbsp;ore.</p>
           <div class="ctas">
             <a class="btn" href="tel:[TELEFON]"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Sună: [TELEFON]</a>
             <a class="btn btn--line wa-link" href="https://wa.me/[WHATSAPP]" data-msg="Bună ziua, vă trimit câteva poze pentru o ofertă."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Poze pe WhatsApp</a>
@@ -84,7 +93,7 @@
   <div class="container">
     <div class="head">
       <h2>Șase lucrări, de la săpat la transport</h2>
-      <p class="lead">Excavări și demolări în [ORAȘ], săpături fundații în tot județul [JUDEȚ].</p>
+      <p class="lead">Excavări și demolări în Bacău, săpături fundații în tot județul Bacău.</p>
     </div>
     <ol class="rows">
       <li><h3>Săpături fundații și terasamente</h3><p>Fundații de case, garaje, anexe și ziduri de sprijin, la cotele din proiect.</p></li>
@@ -132,8 +141,8 @@
   <div class="container">
     <h2 id="cifre">Pe scurt</h2>
     <dl class="figs">
-      <div><dt>până la ofertă, după poze</dt><dd>48<small>h</small></dd></div>
-      <div><dt>în jurul orașului [ORAȘ]</dt><dd>[X]<small>km</small></dd></div>
+      <div><dt>până la ofertă, după poze</dt><dd>24<small>h</small></dd></div>
+      <div><dt>în jurul orașului Bacău</dt><dd>[X]<small>km</small></dd></div>
       <div><dt>utilaje proprii</dt><dd>2</dd></div>
       <div><dt>oameni: tată și fiu</dt><dd>2</dd></div>
     </dl>
@@ -148,7 +157,7 @@
     </div>
     <ol class="steps" id="steps">
       <li><h3>Trimiteți poze și adresa</h3><p>Pe WhatsApp sau prin formular. Spuneți-ne ce trebuie făcut.</p></li>
-      <li><h3>Primiți oferta în 48 de ore</h3><p>Ne uităm la poze și vă trimitem oferta. Dacă e nevoie, vă sunăm.</p></li>
+      <li><h3>Primiți oferta în 24 de ore</h3><p>Ne uităm la poze și vă trimitem oferta. Dacă e nevoie, vă sunăm.</p></li>
       <li><h3>Programăm și facem lucrarea</h3><p>Stabilim data împreună și venim cu utilajele.</p></li>
     </ol>
   </div>
@@ -158,11 +167,11 @@
   <div class="container">
     <div>
       <h2>Subcontractor pentru șantierul dumneavoastră</h2>
-      <p class="lead">Săpături, demolări, moloz și transport în [ORAȘ] și [JUDEȚ].</p>
+      <p class="lead">Săpături, demolări, moloz și transport în Bacău și în tot județul.</p>
       <ul class="checks">
         <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5l4 4 8-9"/></svg>Ofertă rapidă, pe baza planurilor sau a pozelor</li>
         <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5l4 4 8-9"/></svg>Miniexcavator și basculantă proprii</li>
-        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5l4 4 8-9"/></svg>Factură de la Benciu Construct [SRL/PFA]</li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5l4 4 8-9"/></svg>Factură de la Edil Benciu SRL</li>
       </ul>
       <div class="ctas">
         <a class="btn btn--line wa-link" href="https://wa.me/[WHATSAPP]" data-msg="Bună ziua, sunt constructor și aș vrea o ofertă pentru:">Proiectul pe WhatsApp</a>
@@ -181,7 +190,7 @@
   <div class="container">
     <h2>Ce ne întreabă oamenii</h2>
     <div class="faq">
-      <details><summary>Cât costă o săpătură sau o demolare?</summary><p>Depinde de teren, de acces și de cât material trebuie dus. De aceea nu avem prețuri fixe pe site: trimiteți-ne poze și adresa și primiți oferta în 48 de ore.</p></details>
+      <details><summary>Cât costă o săpătură sau o demolare?</summary><p>Depinde de teren, de acces și de cât material trebuie dus. De aceea nu avem prețuri fixe pe site: trimiteți-ne poze și adresa și primiți oferta în 24 de ore.</p></details>
       <details><summary>Luați și molozul după demolare?</summary><p>Da. Demolarea, încărcatul și transportul molozului le facem în aceeași lucrare.</p></details>
       <details><summary>Încape excavatorul în curtea mea?</summary><p>Miniexcavatorul Komatsu PC20MR e gândit pentru spații strâmte. Trimiteți-ne o poză cu intrarea în curte și vă spunem sigur.</p></details>
       <details><summary>Lucrați și ca subcontractor pentru firme?</summary><p>Da, pentru săpături, demolări, evacuare moloz și transport materiale. Detalii <a href="#constructori">pentru constructori</a>.</p></details>
@@ -193,15 +202,15 @@
   <div class="container">
     <div>
       <h2>Aveți ceva de săpat?</h2>
-      <p class="lead">Sunați, scrieți pe WhatsApp sau completați formularul. Răspundem cu oferta în 48 de ore.</p>
+      <p class="lead">Sunați, scrieți pe WhatsApp sau completați formularul. Răspundem cu oferta în 24 de ore.</p>
       <ul class="direct">
         <li><a href="tel:[TELEFON]"><span>Telefon</span><strong>[TELEFON]</strong></a></li>
         <li><a class="wa-link" href="https://wa.me/[WHATSAPP]"><span>WhatsApp</span><strong>[WHATSAPP]</strong></a></li>
         <li><a href="mailto:[EMAIL]"><span>Email</span><strong>[EMAIL]</strong></a></li>
       </ul>
       <div class="area">
-        <h3>Lucrăm în [ORAȘ] și până la [X]&nbsp;km în jur</h3>
-        <p class="places">[Oraș], [Localitate 1], [Localitate 2], [Localitate 3], [Localitate 4], [Localitate 5]</p>
+        <h3>Lucrăm în Bacău și până la [X]&nbsp;km în jur</h3>
+        <p class="places">Bacău, [Localitate 1], [Localitate 2], [Localitate 3], [Localitate 4], [Localitate 5]</p>
         <p>Localitatea nu e pe listă? Întrebați-ne, poate ajungem.</p>
       </div>
     </div>
@@ -246,12 +255,12 @@
 <footer class="foot">
   <div class="container">
     <div class="cols">
-      <p class="say">Excavări, demolări și evacuare moloz în [ORAȘ], [JUDEȚ].</p>
+      <p class="say">Excavări, demolări și evacuare moloz în Bacău și în tot județul.</p>
       <ul>
-        <li>Benciu Construct [SRL/PFA]</li>
-        <li>Cod unic de înregistrare [cod]</li>
-        <li>Nr. Reg. Com. [NR. REG. COM.]</li>
-        <li>Sediu: [ADRESĂ]</li>
+        <li>Edil Benciu SRL</li>
+        <li>Cod unic de înregistrare 24194214</li>
+        <li>Nr. Reg. Com. J2008001313046</li>
+        <li>Sediu: Str. Principală 223, sat Pancești, com. Pancești, jud. Bacău, cod 607415</li>
       </ul>
       <ul>
         <li><a href="tel:[TELEFON]">[TELEFON]</a></li>
@@ -261,7 +270,7 @@
         <li><a href="https://ec.europa.eu/consumers/odr" rel="noopener">SOL, litigii online</a></li>
       </ul>
     </div>
-    <p class="credits" data-credits>Fotografiile Komatsu PC20MR: Komatsu. © <span id="yr">2026</span> Benciu Construct.</p>
+    <p class="credits" data-credits>Fotografiile Komatsu PC20MR: Komatsu. Imaginea de noapte din partea de sus este generată cu AI. © <span id="yr">2026</span> Benciu Construct.</p>
   </div>
 </footer>
 
@@ -273,8 +282,7 @@
 
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
-<script type="importmap">{ "imports": { "three": "./assets/vendor/three/three.module.min.js" } }</script>
-<script type="module" src="assets/excavator3d.js"></script>
+<script src="assets/night.js" defer></script>
 <script src="assets/main.js"></script>
 </body>
 </html>

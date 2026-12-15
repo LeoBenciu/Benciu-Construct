@@ -13,11 +13,12 @@
 /* Hallmark · reworded "[MODEL]" to "[MODEL] basculantă" · the truck card lost its empty frame (81) and became a spec sheet */
 /* Hallmark · dismissed 23 · the posture is committed: the Komatsu yellow is the field the hero warms into, the owner asked for white turning to yellow */
 /* Hallmark · waive 80 · the hero figure is the family's PC20MR as a lit 3D model in a canvas, labelled in aria-label, answering the pointer · the owner asked for a realistic excavator in the hero; the real photo stays as the no-script fallback and in the equipment section */
-/* Hallmark · dropped pc20mr.webp · the hero cutout gave way to the 3D excavator the owner asked for; it stays in the hero as the no-script and no-WebGL fallback */
+/* Hallmark · dropped pc20mr.webp, pc20mr.png, excavator3d.js and three.js · the photo hero replaced the 3D excavator and its fallback cutout */
 /* Hallmark · reworded "Puține cifre. Toate adevărate." to "Pe scurt" · unslop pass: a two-line catchphrase heading the four plain figures */
 /* Hallmark · reworded "Utilaje proprii, conduse de noi." to "Utilaje proprii, conduse de noi" · unslop pass: headings end without a period */
 /* Hallmark · reworded "Ce ne întreabă oamenii." to "Ce ne întreabă oamenii" · unslop pass: headings end without a period */
 /* Hallmark · dropped count, loader · the 0 to 100 loading screen and its counter delayed the page for show; the hero now loads at once */
+/* Hallmark · photo hero · the code-built 3D excavator read as a game; the hero is now a photoreal night photograph (AI-generated, credited in the footer) brought to life with a slow push-in, breathing lamp glow, dust that only shows inside the beams, and film grain */
 /* Hallmark · night rebuild · paper oklch(14.5% 0.006 85), Komatsu yellow the only light: the hero is the PC20MR at night under its own work lamps, beams and dust; the figures band is the one solid yellow block; sections focus in as they arrive and a yellow line fills down the left edge */
 /* Hallmark · dismissed F4 · the WhatsApp action in the hero is outlined; only the call button is filled */
 
@@ -77,23 +78,34 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
 
 /* ---------- hero ---------- */
 .hero { position: relative; }
-.stage { position: relative; height: 100svh; min-height: 640px; max-height: 1080px; overflow: hidden; background: var(--grad-hero); }
-.word { position: absolute; z-index: 2; top: calc(var(--nav-h) + var(--space-md)); left: 0; right: 0; margin: 0; text-align: center; text-transform: uppercase; font: var(--display-weight) min(18.5vw, 30svh, 264px)/0.8 var(--font-display); font-stretch: 125%; letter-spacing: -0.01em; color: transparent; background: radial-gradient(ellipse 34% 90% at var(--lit-x, 70%) 100%, oklch(52% 0.11 95) 0, oklch(30% 0.03 90) 45%, oklch(21% 0.008 88) 100%); -webkit-background-clip: text; background-clip: text; }
-.js .word { --lit-x: 70%; animation: lamps-on 2.4s var(--ease-out) 0.5s both; }
-@keyframes lamps-on { 0% { opacity: 0.35; filter: brightness(0.4); } 8% { opacity: 1; filter: brightness(1.25); } 12% { filter: brightness(0.5); } 20%, 100% { opacity: 1; filter: none; } }
-.stage::after { content: ""; position: absolute; inset: auto 0 0; z-index: 5; height: 18svh; background: linear-gradient(180deg, transparent, var(--color-paper)); pointer-events: none; }
-.exc { position: absolute; z-index: 3; left: 63%; bottom: 2svh; width: min(58vw, 82svh, 860px); margin: 0; transform: translateX(-50%); }
-.exc img { width: 100%; height: auto; }
-.exc-stage { position: relative; aspect-ratio: 5 / 4; cursor: crosshair; touch-action: pan-y; }
-.exc-stage canvas { display: block; width: 100%; height: 100%; }
-.exc-stage.failed { cursor: auto; }
-.js .exc-stage:not(.failed) .exc-photo { display: none; }
-.exc-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
-.hero-copy { position: absolute; z-index: 4; left: 0; right: 0; bottom: 7svh; pointer-events: none; }
-.hero-copy .inner { max-width: min(500px, 38vw); pointer-events: auto; }
-.hero h1 { font-size: clamp(2.5rem, 3.4vw + 0.25rem, 3.75rem); line-height: 1; }
+.stage { position: relative; height: 100svh; min-height: 640px; max-height: 1080px; overflow: hidden; background: var(--color-night); }
+.night { position: absolute; inset: 0; overflow: hidden; container-type: size; }
+.plate { position: absolute; top: 50%; right: 0; width: max(100cqw, 100cqh * 16 / 9); height: max(100cqh, 100cqw * 9 / 16); transform: translateY(-50%); }
+.push { position: absolute; inset: 0; transform-origin: 64% 42%; }
+.push img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.push canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.glow { position: absolute; width: 20%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, oklch(97% 0.06 95 / 0.55) 0, oklch(90% 0.12 90 / 0.18) 22%, transparent 62%); mix-blend-mode: screen; pointer-events: none; }
+.g1 { left: 66.4%; top: 25.4%; }
+.g2 { left: 83.3%; top: 16.4%; width: 15%; }
+.haze { position: absolute; inset: 0; background: radial-gradient(ellipse 22% 34% at 60% 44%, oklch(88% 0.1 88 / 0.12), transparent 70%); mix-blend-mode: screen; pointer-events: none; }
+.shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, oklch(9% 0.005 85 / 0.7) 0, transparent 22%), linear-gradient(90deg, oklch(9% 0.005 85 / 0.88) 0, oklch(9% 0.005 85 / 0.55) 30%, transparent 58%), radial-gradient(ellipse 120% 90% at 65% 45%, transparent 55%, oklch(9% 0.005 85 / 0.55) 100%); }
+.grain { position: absolute; inset: -40%; pointer-events: none; opacity: 0.09; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.js .push { animation: wake 2.2s var(--ease-out) both, push 28s var(--ease-in-out) 2.2s infinite alternate; }
+.js .glow { animation: breathe 6s var(--ease-in-out) infinite alternate; }
+.js .g2 { animation-duration: 7.5s; animation-delay: -2s; }
+.js .haze { animation: breathe 9s var(--ease-in-out) infinite alternate; }
+.js .grain { animation: grain 0.9s steps(5) infinite; }
+@keyframes wake { from { opacity: 0; filter: brightness(0.35) saturate(0.6); transform: scale(1.04); } to { opacity: 1; filter: none; transform: scale(1); } }
+@keyframes push { from { transform: scale(1); } to { transform: scale(1.07) translate(-0.8%, 0.4%); } }
+@keyframes breathe { 0% { opacity: 0.72; } 40% { opacity: 1; } 43% { opacity: 0.86; } 46%, 100% { opacity: 0.95; } }
+@keyframes grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-4%, 3%); } 40% { transform: translate(3%, -5%); } 60% { transform: translate(-6%, -2%); } 80% { transform: translate(5%, 4%); } 100% { transform: translate(0, 0); } }
+.stage::after { content: ""; position: absolute; inset: auto 0 0; z-index: 5; height: 16svh; background: linear-gradient(180deg, transparent, var(--color-paper)); pointer-events: none; }
+.hero-copy { position: absolute; z-index: 6; left: 0; right: 0; bottom: 9svh; pointer-events: none; }
+.hero-copy .inner { max-width: min(640px, 46vw); pointer-events: auto; }
+.hero h1 { font-size: clamp(2.75rem, 4.4vw + 0.25rem, 5rem); line-height: 0.98; max-width: 12ch; text-shadow: 0 2px 30px oklch(9% 0.005 85 / 0.6); }
+.js .hero-copy .inner { animation: rise 1.4s var(--ease-out) 0.5s both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
 .hero .lead { margin-block: var(--space-md) var(--space-lg); max-width: 34ch; color: var(--color-ink-2); }
-.hero-copy { z-index: 6; }
 
 /* ---------- services as rows ---------- */
 .services { background: var(--grad-from-yellow); }
@@ -254,13 +266,15 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
   .js .links.open { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
   .js .links a { padding-block: var(--space-md); border-bottom: 1px solid var(--color-rule); font-size: var(--text-lg); background: none; }
   .nav { background: oklch(14.5% 0.006 85 / 0.88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--color-rule); }
-  .stage::after { height: 12svh; }
 
   .hero { height: auto; }
-  .stage { height: auto; min-height: 0; max-height: none; padding: calc(var(--nav-h) + var(--space-lg)) 0 var(--space-2xl); display: flex; flex-direction: column; }
-  .word { position: relative; top: 0; font-size: 17vw; }
-  .exc { position: relative; left: auto; bottom: auto; width: min(100%, 560px); margin: calc(-1 * var(--space-lg)) auto 0; transform: none; }
-  .hero-copy { position: relative; bottom: auto; margin-top: var(--space-lg); }
+  .stage { height: auto; min-height: 0; max-height: none; padding-top: var(--nav-h); display: flex; flex-direction: column; }
+  .stage { background: var(--color-paper); }
+  .night { position: relative; inset: auto; aspect-ratio: 1 / 0.9; }
+  .plate { right: auto; left: 50%; transform: translate(-66%, -50%); }
+  .shade { background: linear-gradient(180deg, oklch(9% 0.005 85 / 0.6) 0, transparent 25%, transparent 62%, var(--color-paper) 100%); }
+  .stage::after { display: none; }
+  .hero-copy { position: relative; bottom: auto; margin-top: calc(-1 * var(--space-2xl)); padding-bottom: var(--space-2xl); }
   .hero-copy .inner { max-width: none; }
 
   .head, .equip .container, .pro .container, .faq-sec .container, .contact .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
@@ -298,7 +312,7 @@ h3 { font-weight: 600; letter-spacing: -0.01em; }
 .js .reveal.in { opacity: 1; filter: none; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 1; filter: none; transform: none; }
-  .js .word { animation: none; }
+  .js .push, .js .glow, .js .haze, .js .grain, .js .hero-copy .inner { animation: none; }
 }
 .doc .back { margin-top: var(--space-2xl); }
 .legal-list { padding-bottom: var(--space-xl); }

@@ -14,12 +14,6 @@ for (const a of $$('.wa-link')) {
 const yr = $('#yr');
 if (yr) yr.textContent = new Date().getFullYear();
 
-/* ---------- the 3D hero did not start: show the photo instead ---------- */
-addEventListener('load', () => setTimeout(() => {
-  const s = $('#excStage');
-  if (s && !s.classList.contains('ready')) s.classList.add('failed');
-}, 2500));
-
 /* ---------- menu ---------- */
 const menu = $('#menu'), links = $('#links');
 if (menu) {
@@ -104,7 +98,7 @@ if (form) {
         const res = await fetch(endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error(res.status);
         form.reset(); fileNames.textContent = 'Nicio poză aleasă';
-        say('Mulțumim. Am primit cererea și revenim cu oferta în 48 de ore.', 'ok');
+        say('Mulțumim. Am primit cererea și revenim cu oferta în 24 de ore.', 'ok');
       } catch {
         say('Cererea nu a putut fi trimisă. Vă rugăm să ne sunați sau să ne scrieți pe WhatsApp.', 'err');
       } finally { btn.disabled = false; btn.removeAttribute('aria-busy'); }
