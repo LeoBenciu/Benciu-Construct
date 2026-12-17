@@ -265,7 +265,10 @@
       </div>
       <!-- data-endpoint: adresa unui serviciu de formulare (ex. Formspree, Web3Forms).
            Lăsată goală, formularul deschide WhatsApp cu mesajul completat. -->
-      <form class="form" id="quote" data-endpoint="" novalidate>
+      <form class="form" id="quote" data-endpoint="https://formsubmit.co/ajax/benciuleonardo@gmail.com" enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="_subject" value="Cerere de ofertă nouă de pe site">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
         <div class="row">
           <label>Nume<input name="nume" autocomplete="name" required></label>
           <label>Telefon<input name="telefon" type="tel" autocomplete="tel" inputmode="tel" required></label>

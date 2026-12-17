@@ -97,6 +97,8 @@ if (form) {
         fd.delete('website');
         const res = await fetch(endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error(res.status);
+        const out = await res.json().catch(() => ({}));
+        if (String(out.success) === 'false') throw new Error(out.message || 'refuzat');
         form.reset(); fileNames.textContent = 'Nicio poză aleasă';
         say('Mulțumim. Am primit cererea și revenim cu oferta în 24 de ore.', 'ok');
       } catch {
