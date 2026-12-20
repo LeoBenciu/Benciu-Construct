@@ -133,15 +133,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .svc p { color: var(--muted); font-size: 15px; line-height: 1.45; }
 .build { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); }
 .build-head { margin-bottom: 24px; }
-.build-title { max-width: 26ch; font-size: clamp(24px, 2.6vw, 34px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
+.build-title { max-width: 34ch; font-size: clamp(24px, 2.6vw, 34px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
 .build-title span { color: var(--muted); }
 .build-list { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 0; padding: 0; list-style: none; }
 .build-list li { position: relative; padding: 56px 22px 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); transition: border-color .3s; }
 .build-list li:hover { border-color: var(--y-line); }
 .build-list h4 { margin-bottom: 6px; font-size: 19px; font-weight: 600; line-height: 1.2; }
 .build-list p { color: var(--muted); font-size: 15px; line-height: 1.45; }
-@media (min-width: 36rem) { .build-list { grid-template-columns: repeat(2, 1fr); } .build-list > :first-child { grid-column: 1 / -1; } }
-@media (min-width: 70rem) { .build-list { grid-template-columns: repeat(5, 1fr); } .build-list > :first-child { grid-column: auto; } }
+@media (min-width: 36rem) { .build-list { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64rem) { .build-list { grid-template-columns: repeat(3, 1fr); } }
 
 /* ---------- reviews: two rows drifting in opposite directions ---------- */
 .rev-sec { position: relative; overflow: hidden; }
