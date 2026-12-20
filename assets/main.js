@@ -40,7 +40,7 @@ render();
 
 /* ---------- motion: sections focus in, a light line fills down the page ---------- */
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const parts = $$('.sec-head, .rev-head, .svc, .marquee, .equip-col > div, .gauge, .truck, .step, .area-card, .qa, .cta-card, .form-wrap');
+const parts = $$('.sec-head, .rev-head, .svc, .job, .marquee, .equip-col > div, .gauge, .truck, .step, .area-card, .qa, .cta-card, .form-wrap');
 if (!still && 'IntersectionObserver' in window) {
   for (const el of parts) {
     const sib = [...el.parentElement.children].filter((c) => parts.includes(c));
