@@ -131,6 +131,17 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .svc-body { padding: 20px 22px 22px; }
 .svc h3 { margin-bottom: 6px; font-size: 22px; font-weight: 600; line-height: 1.2; }
 .svc p { color: var(--muted); font-size: 15px; line-height: 1.45; }
+.build { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); }
+.build-head { margin-bottom: 24px; }
+.build-title { max-width: 26ch; font-size: clamp(24px, 2.6vw, 34px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
+.build-title span { color: var(--muted); }
+.build-list { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.build-list li { position: relative; padding: 56px 22px 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); transition: border-color .3s; }
+.build-list li:hover { border-color: var(--y-line); }
+.build-list h4 { margin-bottom: 6px; font-size: 19px; font-weight: 600; line-height: 1.2; }
+.build-list p { color: var(--muted); font-size: 15px; line-height: 1.45; }
+@media (min-width: 36rem) { .build-list { grid-template-columns: repeat(2, 1fr); } .build-list > :first-child { grid-column: 1 / -1; } }
+@media (min-width: 70rem) { .build-list { grid-template-columns: repeat(5, 1fr); } .build-list > :first-child { grid-column: auto; } }
 
 /* ---------- reviews: two rows drifting in opposite directions ---------- */
 .rev-sec { position: relative; overflow: hidden; }
@@ -213,12 +224,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .mini dd { order: 1; }
 
 /* ---------- faq ---------- */
-.faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; }
+.faq-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
 .qa { display: flex; flex-direction: column; gap: 12px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.02); }
 .qa h3 { font-family: var(--mono); font-size: 14px; font-weight: 400; line-height: 1.4; color: var(--muted); }
 .qa h3::before { content: "> "; }
 .qa strong { font-size: 28px; line-height: 1.1; letter-spacing: -.02em; color: var(--y); }
 .qa p { font-size: 14px; line-height: 1.45; color: var(--muted); }
+@media (min-width: 36rem) { .faq-grid { grid-template-columns: repeat(2, 1fr); } .faq-grid > :first-child { grid-column: 1 / -1; } }
+@media (min-width: 70rem) { .faq-grid { grid-template-columns: repeat(5, 1fr); } .faq-grid > :first-child { grid-column: auto; } }
 
 /* ---------- contact ---------- */
 .cta-card { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px; padding: clamp(28px, 5vw, 64px); border: 1px solid var(--y-line); border-radius: 24px; background: radial-gradient(circle at 90% 0%, rgba(245,208,0,.16), rgba(10,11,12,0) 55%), var(--panel); }
