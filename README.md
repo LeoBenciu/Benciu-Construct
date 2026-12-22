@@ -5,9 +5,9 @@ Landing page static (HTML, CSS, JS, fără build) pentru Benciu Construct: excav
 ```
 index.html                         pagina principală
 politica-de-confidentialitate.html politica GDPR
-assets/style.css                   stiluri
-assets/main.js                     animații, meniu, formular
-assets/fonts/                      fontul Archivo, găzduit local (fără cereri către Google)
+assets/site.css                    stiluri
+assets/main.js                     selectorul de lucrări, etapele casei, formularul
+assets/fonts/                      fontul Geist, găzduit local (fără cereri către Google)
 assets/favicon.svg
 robots.txt, sitemap.xml
 ```
@@ -35,25 +35,13 @@ După înlocuire, căutați `[` în fișiere ca să vedeți dacă a rămas ceva 
 
 ## 2. Formularul de ofertă
 
-Fără configurare, formularul deschide WhatsApp cu cererea scrisă gata (pozele se atașează în WhatsApp).
-
-Ca să primiți cererile pe email, cu poze, creați un formular la un serviciu precum [Formspree](https://formspree.io) sau [Web3Forms](https://web3forms.com) și puneți adresa primită în `index.html`:
-
-```html
-<form class="form" id="quote" data-endpoint="https://formspree.io/f/XXXXXXX" novalidate>
-```
-
-Atenție: atașarea pozelor poate necesita un plan plătit la unele servicii. Treceți serviciul ales în politica de confidențialitate.
+Cererile ajung pe email, cu poze, prin [FormSubmit](https://formsubmit.co) (adresa e în `data-endpoint`, în `index.html`). După publicare, trimiteți o cerere de probă și apăsați linkul de activare primit pe email. Dacă goliți `data-endpoint`, formularul deschide WhatsApp cu cererea scrisă gata.
 
 ## 3. Fotografii
 
-`assets/foto/pc20mr-lucru.jpg` (secțiunea Utilaje) și `assets/foto/pc20mr.webp` (afișată în hero doar dacă modelul 3D nu poate porni, de exemplu într-un browser fără WebGL) sunt fotografii de prezentare Komatsu, marcate pe site cu „Foto: Komatsu”. Drepturile asupra lor sunt ale Komatsu: cereți acordul dealerului sau înlocuiți-le cu poze proprii, cu același nume de fișier.
+Pozele de pe pagină sunt în `assets/foto/lucrari/` și sunt toate de pe șantierele noastre. Pagina spune asta explicit, deci puneți aici doar poze făcute de voi, cu lucrările voastre. Ca să schimbați una, păstrați același nume de fișier.
 
-Cu o poză proprie în secțiunea Utilaje, schimbați și textul de sub ea („același model cu al nostru. Foto: Komatsu”) și rândul din subsol „Fotografiile Komatsu PC20MR: Komatsu.”
-
-Puneți pe site doar poze făcute de voi, cu lucrările voastre.
-
-Excavatorul din hero este un model 3D desenat în cod (`assets/excavator3d.js`), cu biblioteca three.js (licență MIT, în `assets/vendor/three/`). Culoarea vopselei, a cabinei și a șenilelor se schimbă din primele rânduri ale fișierului, la „materials”.
+Prima poză are și o variantă îngustă, pentru telefon: `casa-terminata-mobil.webp`.
 
 ## 4. Publicare
 
@@ -65,4 +53,4 @@ Orice găzduire statică merge: GitHub Pages (Settings → Pages → Deploy from
 
 ## Ce nu punem pe site
 
-Recenzii inventate, nume de clienți, ani de experiență, număr de lucrări, certificări, poze de stoc prezentate ca lucrări proprii, prețuri sau termene fixe (în afară de „ofertă în 48 de ore”).
+Recenzii inventate, nume de clienți, ani de experiență, număr de lucrări, certificări, poze de stoc prezentate ca lucrări proprii, prețuri sau termene fixe (în afară de „ofertă în 24 de ore”).
