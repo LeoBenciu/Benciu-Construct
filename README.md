@@ -47,7 +47,7 @@ Calculul de pământ e în `assets/main.js`: lungime × lățime × adâncime, `
 
 ## 4. Fotografii
 
-Pozele de pe pagină sunt în `assets/foto/lucrari/` și sunt toate de pe șantierele noastre. Pagina spune asta explicit, deci puneți aici doar poze făcute de voi, cu lucrările voastre. Ca să schimbați una, păstrați același nume de fișier.
+Pozele de pe pagină sunt în `assets/foto/lucrari/`. Secțiunea le prezintă ca lucrări ale echipei, deci puneți aici doar poze cu lucrările voastre. De confirmat: casa din cărămidă cu lucarnă (`casa-acoperis.webp`, `casa-decupata.webp`). Ca să schimbați una, păstrați același nume de fișier.
 
 Fiecare poză are și o variantă mică, pentru telefon, cu `-mic` la sfârșit (760 px lățime). Schimbați-le pe amândouă. Casa de la începutul paginii e `casa-decupata.webp` (și `casa-decupata-mobil.webp`): poza `casa-acoperis.webp`, cu fundalul decupat.
 
