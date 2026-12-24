@@ -6,8 +6,8 @@ Landing page static (HTML, CSS, JS, fără build) pentru Benciu Construct: excav
 index.html                         pagina principală
 politica-de-confidentialitate.html politica GDPR
 assets/site.css                    stiluri
-assets/main.js                     selectorul de lucrări, etapele casei, formularul
-assets/fonts/                      fontul Geist, găzduit local (fără cereri către Google)
+assets/main.js                     cererea, calculul de pământ, etapele casei, formularul
+assets/fonts/archivo-ro*.woff2     fontul Archivo (cel din siglă), găzduit local (fără cereri către Google)
 assets/favicon.svg
 robots.txt, sitemap.xml
 ```
@@ -37,13 +37,23 @@ După înlocuire, căutați `[` în fișiere ca să vedeți dacă a rămas ceva 
 
 Cererile ajung pe email, cu poze, prin [FormSubmit](https://formsubmit.co) (adresa e în `data-endpoint`, în `index.html`). După publicare, trimiteți o cerere de probă și apăsați linkul de activare primit pe email. Dacă goliți `data-endpoint`, formularul deschide WhatsApp cu cererea scrisă gata.
 
-## 3. Fotografii
+Pozele sunt micșorate pe telefonul clientului înainte de trimitere (cel mult 1600 px), ca să încapă în email. Se trimit cel mult 8.
+
+## 3. Cererea care se scrie singură
+
+Tot ce alege clientul pe pagină (tipul lucrării, serviciile, localitatea de pe hartă, dimensiunile săpăturii) intră într-un singur mesaj, folosit de toate butoanele de WhatsApp și de formular.
+
+Calculul de pământ e în `assets/main.js`: lungime × lățime × adâncime, `T_M3` = 1,7 t pe m³, `T_TRUCK` = 3,5 t pe drum, `MAX` = 2,7 m. Dacă schimbați utilajul sau basculanta, schimbați aici și în textul din `index.html`.
+
+## 4. Fotografii
 
 Pozele de pe pagină sunt în `assets/foto/lucrari/` și sunt toate de pe șantierele noastre. Pagina spune asta explicit, deci puneți aici doar poze făcute de voi, cu lucrările voastre. Ca să schimbați una, păstrați același nume de fișier.
 
-Prima poză are și o variantă îngustă, pentru telefon: `casa-terminata-mobil.webp`.
+Fiecare poză are și o variantă mică, pentru telefon, cu `-mic` la sfârșit (760 px lățime). Schimbați-le pe amândouă. Casa de la începutul paginii e `casa-decupata.webp` (și `casa-decupata-mobil.webp`): poza `casa-acoperis.webp`, cu fundalul decupat.
 
-## 4. Publicare
+Conturul județului de pe hartă vine din [@svg-maps/romania](https://www.npmjs.com/package/@svg-maps/romania), licență CC BY 4.0.
+
+## 5. Publicare
 
 Orice găzduire statică merge: GitHub Pages (Settings → Pages → Deploy from branch `main`), Netlify sau Cloudflare Pages. Apoi:
 
