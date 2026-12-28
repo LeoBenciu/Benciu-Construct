@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://benciuconstruct.ro/sitemap.xml
+Sitemap: https://www.benciuconstruct.ro/sitemap.xml
