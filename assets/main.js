@@ -67,9 +67,9 @@ function pose(depth) {
   armG.innerHTML =
     line(k0, k1, '#8b8f91', 6) + line(k0, [(k0[0] + k1[0]) / 2, (k0[1] + k1[1]) / 2], '#35393b', 11) +
     `<path transform="translate(${w})" d="M-11 -8H14C50 2 50 50 12 58L-28 60L-17 46L-22 20Z" fill="#3c4144"/><path transform="translate(${w})" d="M-28 60L-17 46L-6 59Z" fill="#c9cdce"/>` +
-    `<path transform="translate(${e}) rotate(${deg(b)})" d="M-30 -13L0 -17L${ARM + 4} -9V9L0 12L-30 0Z" fill="#d3b300"/>` +
+    `<path transform="translate(${e}) rotate(${deg(b)})" d="M-30 -13L0 -17L${ARM + 4} -9V9L0 12L-30 0Z" fill="#d99f00"/>` +
     line(c0, c1, '#8b8f91', 7) + line(c0, [(c0[0] + c1[0]) / 2, (c0[1] + c1[1]) / 2], '#35393b', 13) +
-    `<path transform="translate(${FOOT}) rotate(${deg(a)})" d="M-6 -14L70 -46Q92 -54 118 -46L${BOOM + 8} -11V11L118 -14Q92 -22 74 -14L-6 14Z" fill="#f5d000"/>` +
+    `<path transform="translate(${FOOT}) rotate(${deg(a)})" d="M-6 -14L70 -46Q92 -54 118 -46L${BOOM + 8} -11V11L118 -14Q92 -22 74 -14L-6 14Z" fill="#ffc20e"/>` +
     line(h0, h1, '#8b8f91', 7) + line(h0, [(h0[0] + h1[0]) / 2, (h0[1] + h1[1]) / 2], '#35393b', 13) +
     [FOOT, e, w].map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#35393b"/>`).join('');
   let floor = '';
@@ -93,7 +93,7 @@ function dig(now) {
   raf = shown === target ? 0 : requestAnimationFrame(dig);
 }
 const go = () => { if (calm) { shown = target; pose(shown); } else if (!raf) raf = requestAnimationFrame(dig); };
-const TRUCK = '<svg viewBox="0 0 84 44"><path d="M8 12Q18 3 28 8T48 9L52 12Z" fill="#8d5a3d"/><path d="M2 12H54L50 32H8Z" fill="#f5d000"/><path d="M57 13H69Q72 13 73 16L78 25Q80 26 80 29V35H57Z" fill="#fff"/><path d="M62 17H69L73 25H62Z" fill="#11100c"/><path d="M8 33H80V37H8Z" fill="#8b8f91"/><g fill="#35393b" stroke="#fff" stroke-width="2.500"><circle cx="20" cy="37" r="5.700"/><circle cx="69" cy="37" r="5.700"/></g></svg>';
+const TRUCK = '<svg viewBox="0 0 84 44"><path d="M8 12Q18 3 28 8T48 9L52 12Z" fill="#8d5a3d"/><path d="M2 12H54L50 32H8Z" fill="#ffc20e"/><path d="M57 13H69Q72 13 73 16L78 25Q80 26 80 29V35H57Z" fill="#fff"/><path d="M62 17H69L73 25H62Z" fill="#1c1815"/><path d="M8 33H80V37H8Z" fill="#8b8f91"/><g fill="#35393b" stroke="#fff" stroke-width="2.500"><circle cx="20" cy="37" r="5.700"/><circle cx="69" cy="37" r="5.700"/></g></svg>';
 const drumuri = (n) => n === 1 ? '1 drum' : n + (n % 100 >= 20 || (n >= 20 && n % 100 === 0) ? ' de drumuri' : ' drumuri');
 let dims = '', noun = 'Fundația';
 function calc() {
