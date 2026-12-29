@@ -7,8 +7,9 @@ index.html                         pagina principală
 politica-de-confidentialitate.html politica GDPR
 assets/site.css                    stiluri
 assets/main.js                     cererea, calculul de pământ, pozele mărite, formularul
-assets/fonts/archivo-ro*.woff2     fontul Archivo (cel din siglă), găzduit local (fără cereri către Google)
-assets/favicon.svg
+assets/fonts/archivo-ro*.woff2     fontul Archivo, găzduit local (fără cereri către Google)
+assets/favicon.svg                 simbolul siglei, desenat pentru mărimi mici
+brand/                             sigla, copertele, postările și ghidul
 robots.txt, sitemap.xml
 ```
 
@@ -62,6 +63,20 @@ Orice găzduire statică merge: GitHub Pages (Settings → Pages → Deploy from
 - legați domeniul;
 - creați profilul **Google Business Profile** cu aceeași adresă și același telefon — contează mult pentru căutări precum „excavări [oraș]”;
 - trimiteți `sitemap.xml` în Google Search Console.
+
+## 6. Sigla
+
+B-ul stă pe linia terenului. Deasupra ei, golul din literă e o casă. Sub ea, aceeași formă întoarsă e groapa săpată. Regulile sunt în `brand/benciu-ghid-sigla.pdf`.
+
+| Pentru | Fișier |
+|---|---|
+| Tipografie, autocolant, banner | `brand/vectori/` (PDF și SVG, se măresc oricât) |
+| Poza de profil (Facebook, Google, WhatsApp) | `brand/benciu-poza-profil.png` |
+| Coperte | `brand/benciu-coperta-*.png` |
+| Facturi, contracte, documente | `brand/benciu-logo-transparent.png` |
+| Video, story, reel | `brand/animatie/` |
+
+Toate se fac din nou cu `node brand/sursa/genereaza.js` (cere Playwright, iar pentru animație ffmpeg). Forma literelor și culorile sunt în `brand/sursa/sigla.js`. În `index.html` și în pagina de confidențialitate sigla e scrisă direct în cod, deci acolo se schimbă separat.
 
 ## Ce nu punem pe site
 
